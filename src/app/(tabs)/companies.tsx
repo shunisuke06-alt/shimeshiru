@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
-import { Badge, Chip, Empty, FollowButton, Logo, PageHead, Screen, T } from '../../components/ui';
+import { Badge, Chip, Empty, FollowButton, PageHead, Screen, T } from '../../components/ui';
 import { companies, companyStatus, fmt, industries, statusOf } from '../../lib/data';
 import { usePrefs } from '../../lib/prefs';
 import { C, FONT, useLayout } from '../../lib/theme';
@@ -34,10 +34,10 @@ export default function CompaniesScreen() {
                 <Pressable>
                   <View style={{ gap: 8 }}>
                   <View style={s.top}>
-                    <Logo c={c} size={44} />
+                    <View style={s.rank}><T style={s.rankN}>{c.rank}</T><T style={s.rankL}>位</T></View>
                     <View style={{ flex: 1 }}>
                       <T style={s.name} numberOfLines={1}>{c.name}</T>
-                      <T style={s.ind}>{c.industry}・人気{c.rank}位</T>
+                      <T style={s.ind}>{c.industry}</T>
                     </View>
                     <Ionicons name="chevron-forward" size={18} color={C.faint} />
                   </View>
@@ -65,8 +65,9 @@ const s = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between' },
   card: { backgroundColor: C.card, borderRadius: 10, padding: 16, borderWidth: 1, borderColor: C.line },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  rank: { width: 34, height: 34, borderRadius: 10, backgroundColor: C.wash, alignItems: 'center', justifyContent: 'center' },
-  rankT: { fontSize: 14, fontWeight: '700', color: C.sub },
+  rank: { width: 44, height: 44, borderRadius: 10, backgroundColor: C.shuSoft, alignItems: 'center', justifyContent: 'center', flexDirection: 'row' },
+  rankN: { fontSize: 17, fontWeight: '700', color: C.shuDeep },
+  rankL: { fontSize: 10, color: C.shuDeep, marginTop: 5 },
   name: { fontSize: 16, fontWeight: '600' },
   ind: { fontSize: 12.5, color: C.sub, marginTop: 1 },
   status: { flexDirection: 'row', alignItems: 'center', gap: 10 },

@@ -32,11 +32,11 @@ export default function MyPage() {
         </View>
       ) : (
         <>
-          <Section title="受付中・これから受付" count={evs.length}>
+          <Section title="受付中・これから受付" count={evs.length} band="warm">
             {evs.length ? evs.map((e) => <EventRow key={e.company.slug + e.title} ev={e} />) : <Empty>フォロー中の企業に、受付中・受付前の締切はありません。</Empty>}
           </Section>
           {noDates.length ? (
-            <Section title="日程が未公開" count={noDates.length}>
+            <Section title="日程が未公開" count={noDates.length} band="plain">
               <View style={s.pills}>
                 {noDates.map((c) => (
                   <Link key={c.slug} href={{ pathname: '/company/[slug]', params: { slug: c.slug } }} style={s.pill}>{c.name}</Link>

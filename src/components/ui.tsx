@@ -1,9 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import type { ReactNode } from 'react';
-import { useState } from 'react';
-import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import { dayDiff, fmt, industries, jst, kinds, STATUS_LABEL, timeOf, type Company, type Ev, type Status } from '../lib/data';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { dayDiff, industries, jst, kinds, STATUS_LABEL, timeOf, WEEKDAY, type Ev, type Status } from '../lib/data';
 import { usePrefs } from '../lib/prefs';
 import { BOOKING_URL, C, FONT, shadow, useLayout } from '../lib/theme';
 
@@ -12,22 +11,6 @@ export type IconName = keyof typeof Ionicons.glyphMap;
 // 文字はすべてこのTを通す（Webで和文フォントをそろえるため）
 export function T(props: React.ComponentProps<typeof Text>) {
   return <Text {...props} style={[{ fontFamily: FONT, color: C.ink }, props.style]} />;
-}
-
-/* ---------- 企業ロゴ ----------
-   企業サイトのアイコン（ファビコン）を表示する。読み込めないときは頭文字にする */
-export function Logo({ c, size = 44 }: { c: Company; size?: number }) {
-  const [ng, setNg] = useState(false);
-  const r = Math.round(size * 0.24);
-  return (
-    <View style={[st.logo, { width: size, height: size, borderRadius: r }]}>
-      {ng ? (
-        <T style={{ fontSize: size * 0.4, fontWeight: '600', color: C.ai }}>{c.name.slice(0, 1)}</T>
-      ) : (
-        <Image source={{ uri: `https://www.google.com/s2/favicons?domain=${c.site}&sz=128` }} onError={() => setNg(true)} style={{ width: size * 0.62, height: size * 0.62 }} resizeMode="contain" accessibilityLabel={`${c.name}のロゴ`} />
-      )}
-    </View>
-  );
 }
 
 /* ---------- 画面の骨組み ---------- */
@@ -43,17 +26,16 @@ export function Screen({ children, aside }: { children: ReactNode; aside?: React
   );
 }
 
-export function PageHead({ title, sub, right }: { title: string; sub?: string; right?: ReactNode }) {
+export function PageHead({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) {
   const L = useLayout();
   return (
-    <View style={{ marginBottom: 18 }}>
-      {!L.side ? <Brand compact /> : null}
-      <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12, marginTop: L.side ? 0 : 14 }}>
-        <View style={{ flex: 1 }}>
-          <T style={st.h1}>{title}</T>
-          {sub ? <T style={st.sub}>{sub}</T> : null}
-        </View>
-        {right}
+    <View style={{ marginBottom: 16 }}>
+      {!L.side ? <View style={{ marginBottom: 12 }}><Brand compact /></View> : null}
+      <View style={st.hero}>
+        <View style={st.heroBar} />
+        <T style={st.h1}>{title}</T>
+        {sub ? <T style={st.sub}>{sub}</T> : null}
+        {children ? <View style={{ marginTop: 16 }}>{children}</View> : null}
       </View>
     </View>
   );
@@ -73,23 +55,32 @@ export function Brand({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function Section({ title, count, tone, children }: { title: string; count?: number; tone?: 'shu' | 'ai'; children: ReactNode }) {
-  const color = tone === 'shu' ? C.shu : tone === 'ai' ? C.ai : C.ink;
+export type Band = 'hot' | 'warm' | 'plain' | 'green';
+const BAND: Record<Band, { bg: string; fg: string; pill: string; pillT: string; icon: IconName }> = {
+  hot: { bg: C.shu, fg: '#fff', pill: 'rgba(255,255,255,.25)', pillT: '#fff', icon: 'alarm' },
+  warm: { bg: C.shuSoft, fg: C.shuDeep, pill: C.card, pillT: C.shuDeep, icon: 'hourglass-outline' },
+  plain: { bg: C.wash, fg: C.ink, pill: C.card, pillT: C.sub, icon: 'calendar-outline' },
+  green: { bg: C.aiSoft, fg: C.ai, pill: C.card, pillT: C.ai, icon: 'flag-outline' },
+};
+
+export function Section({ title, count, band = 'plain', note, children }: { title: string; count?: number; band?: Band; note?: string; children: ReactNode }) {
+  const b = BAND[band];
   return (
-    <View style={{ marginTop: 26 }}>
-      <View style={st.secHead}>
-        {tone ? <View style={[st.dot, { backgroundColor: color }]} /> : null}
-        <T style={st.h2}>{title}</T>
-        {count != null ? <T style={st.count}>{count}件</T> : null}
+    <View style={{ marginTop: 24 }}>
+      <View style={[st.band, { backgroundColor: b.bg }]}>
+        <Ionicons name={b.icon} size={17} color={b.fg} />
+        <T style={[st.bandT, { color: b.fg }]}>{title}</T>
+        {count != null ? <View style={[st.bandPill, { backgroundColor: b.pill }]}><T style={[st.bandPillT, { color: b.pillT }]}>{count}件</T></View> : null}
+        {note ? <T style={[st.bandNote, { color: b.fg }]} numberOfLines={1}>{note}</T> : null}
       </View>
-      <View style={{ gap: 10 }}>{children}</View>
+      <View style={{ gap: 10, marginTop: 12 }}>{children}</View>
     </View>
   );
 }
 
 /* ---------- 絞り込み ---------- */
 export function Chip({ label, on, onPress, icon, tone = 'ink' }: { label: string; on: boolean; onPress: () => void; icon?: IconName; tone?: 'ink' | 'shu' }) {
-  const bg = on ? (tone === 'shu' ? C.shu : C.ai) : C.card;
+  const bg = on ? (tone === 'shu' ? C.shu : C.shu) : C.card;
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: on }} style={({ hovered }: any) => [st.chip, { backgroundColor: bg, borderColor: on ? bg : C.line }, hovered && !on && { borderColor: C.faint }]}>
       {icon ? <Ionicons name={icon} size={14} color={on ? '#fff' : tone === 'shu' ? C.shu : C.sub} /> : null}
@@ -143,7 +134,7 @@ export function usePass() {
 /* ---------- 締切の行 ---------- */
 const TONE: Record<Status, { bg: string; fg: string }> = {
   open: { bg: C.greenSoft, fg: C.green },
-  upcoming: { bg: C.aiSoft, fg: C.ai },
+  upcoming: { bg: C.wash, fg: C.sub },
   closed: { bg: C.wash, fg: C.sub },
 };
 export function Badge({ status }: { status: Status }) {
@@ -158,37 +149,53 @@ export function Countdown({ ev }: { ev: Ev }) {
   if (ev.status === 'closed') return <T style={[st.cd, { color: C.faint }]}>終了</T>;
   if (ev.status === 'upcoming') {
     const o = jst(ev.opens!);
-    return <T style={[st.cd, { color: C.ai }]}>{o.m}/{o.d}から受付</T>;
+    return <View style={[st.cdPill, { backgroundColor: C.aiSoft }]}><T style={[st.cdT, { color: C.ai }]}>{o.m}/{o.d}から受付</T></View>;
   }
   const d = dayDiff(ev.deadline);
-  return <T style={[st.cd, d <= 3 ? { color: C.shu } : { color: C.sub }]}>{d === 0 ? '今日まで' : `あと${d}日`}</T>;
+  const hot = d <= 3;
+  return (
+    <View style={[st.cdPill, { backgroundColor: hot ? C.shu : C.card, borderColor: hot ? C.shu : C.line }]}>
+      <T style={[st.cdT, { color: hot ? '#fff' : C.ink }]}>{d === 0 ? '今日まで' : `あと${d}日`}</T>
+    </View>
+  );
+}
+
+// 締切の近さでカードの色を変える：今日まで＞3日以内＞それ以降、受付前は緑
+function toneOf(ev: Ev) {
+  if (ev.status === 'upcoming') return { bg: '#f6fcf9', border: C.aiLine, stripe: C.ai, dateBg: C.aiSoft, dateFg: C.ai };
+  if (ev.status === 'closed') return { bg: C.card, border: C.line, stripe: C.line, dateBg: C.wash, dateFg: C.faint };
+  const d = dayDiff(ev.deadline);
+  if (d === 0) return { bg: C.shuSoft, border: C.shuLine, stripe: C.shu, dateBg: C.shu, dateFg: '#fff' };
+  if (d <= 3) return { bg: '#fffaf5', border: C.shuLine, stripe: C.shu, dateBg: C.shuSoft, dateFg: C.shuDeep };
+  if (d <= 7) return { bg: C.card, border: '#f1dcc8', stripe: '#f7b37a', dateBg: C.shuSoft, dateFg: C.shuDeep };
+  return { bg: C.card, border: C.line, stripe: '#d9d6d1', dateBg: C.wash, dateFg: C.ink };
 }
 
 export function EventRow({ ev, more = 0 }: { ev: Ev; more?: number }) {
   const { isFollowed } = usePrefs();
-  const L = useLayout();
-  const hot = ev.status === 'open' && dayDiff(ev.deadline) <= 3;
+  const t = toneOf(ev);
+  const j = jst(ev.deadline);
   return (
     <Link href={{ pathname: '/company/[slug]', params: { slug: ev.company.slug } }} asChild>
       <Pressable>
-        <View style={[st.row, hot && { borderLeftColor: C.shu, borderLeftWidth: 3 }]}>
-          <Logo c={ev.company} size={L.side ? 48 : 38} />
+        <View style={[st.row, { backgroundColor: t.bg, borderColor: t.border, borderLeftColor: t.stripe }]}>
+          <View style={[st.date, { backgroundColor: t.dateBg }]}>
+            <T style={[st.dateM, { color: t.dateFg }]}>{j.m}月</T>
+            <T style={[st.dateD, { color: t.dateFg }]}>{j.d}</T>
+            <T style={[st.dateW, { color: t.dateFg }]}>{WEEKDAY[j.wd]}</T>
+          </View>
           <View style={{ flex: 1, minWidth: 0 }}>
             <View style={st.rowTop}>
               <T style={st.company} numberOfLines={1}>{ev.company.name}</T>
               {isFollowed(ev.company.slug) ? <Ionicons name="star" size={13} color={C.shu} /> : null}
+              <View style={{ marginLeft: 'auto' }}><Countdown ev={ev} /></View>
             </View>
             <T style={st.title} numberOfLines={2}>{ev.title}</T>
             <View style={st.meta}>
               <T style={st.tag}>{ev.kind}</T>
-              <T style={st.metaT}>{ev.company.industry}</T>
+              <T style={st.metaT}>{ev.company.industry}・{timeOf(ev.deadline)}締切</T>
               {more > 0 ? <T style={st.more}>ほか{more}件の締切</T> : null}
             </View>
-          </View>
-          <View style={st.when}>
-            <T style={st.whenD}>{fmt(ev.deadline, false)}</T>
-            <T style={st.whenT}>{timeOf(ev.deadline)}締切</T>
-            <Countdown ev={ev} />
           </View>
         </View>
       </Pressable>
@@ -232,6 +239,17 @@ export function Empty({ icon = 'search', children }: { icon?: IconName; children
 }
 
 export const st = StyleSheet.create({
+  hero: { backgroundColor: C.shuSoft, borderRadius: 14, paddingVertical: 20, paddingHorizontal: 22, overflow: 'hidden' },
+  heroBar: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 5, backgroundColor: C.shu },
+  band: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 14 },
+  bandT: { fontSize: 15.5, fontWeight: '700' },
+  bandPill: { borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 },
+  bandPillT: { fontSize: 12, fontWeight: '600' },
+  bandNote: { marginLeft: 'auto', fontSize: 12, opacity: 0.85, flexShrink: 1 },
+  date: { width: 54, height: 60, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  dateM: { fontSize: 10.5, fontWeight: '600' },
+  dateD: { fontSize: 21, fontWeight: '700', lineHeight: 25 },
+  dateW: { fontSize: 10.5 },
   wrap: { width: '100%', maxWidth: 760, alignSelf: 'center', flexDirection: 'row', gap: 32, alignItems: 'flex-start' },
   aside: { width: 300, gap: 16, position: 'sticky' as any, top: 0 },
   h1: { fontSize: 24, fontWeight: '700', lineHeight: 34 },
@@ -245,43 +263,39 @@ export const st = StyleSheet.create({
   dot: { width: 8, height: 8, borderRadius: 4 },
   count: { fontSize: 13, color: C.faint, fontWeight: '700' },
 
-  filter: { backgroundColor: C.wash, borderRadius: 12, padding: 12 },
+  filter: { backgroundColor: C.card, borderRadius: 12, padding: 12, borderWidth: 1, borderColor: C.line },
   fRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   fLabel: { fontSize: 12, fontWeight: '600', color: C.faint, width: 28 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 999, paddingHorizontal: 13, height: 32 },
   chipT: { fontSize: 13, fontWeight: '400' },
-  seg: { flexDirection: 'row', backgroundColor: '#e9edf2', borderRadius: 8, padding: 3 },
+  seg: { flexDirection: 'row', backgroundColor: C.wash, borderRadius: 8, padding: 3 },
   segI: { paddingHorizontal: 12, height: 30, justifyContent: 'center', borderRadius: 8 },
   segOn: { backgroundColor: C.card, ...(shadow as object) },
   segT: { fontSize: 13, fontWeight: '400', color: C.sub },
   clear: { fontSize: 13, fontWeight: '700', color: C.ai, textDecorationLine: 'underline' },
 
-  row: { flexDirection: 'row', gap: 14, backgroundColor: C.card, borderRadius: 10, paddingVertical: 14, paddingHorizontal: 14, borderWidth: 1, borderColor: C.line, alignItems: 'center' },
+  row: { flexDirection: 'row', gap: 14, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 12, borderWidth: 1, borderLeftWidth: 4, alignItems: 'center' },
   logo: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   when: { alignItems: 'flex-end', minWidth: 76 },
   whenD: { fontSize: 14, fontWeight: '600', color: C.ink },
   whenT: { fontSize: 11.5, color: C.faint, marginTop: 1 },
-  date: { width: 58, height: 66, borderRadius: 12, backgroundColor: C.wash, alignItems: 'center', justifyContent: 'center' },
-  dateM: { fontSize: 11, fontWeight: '600', color: C.sub },
-  dateD: { fontSize: 24, fontWeight: '700', lineHeight: 28 },
-  dateW: { fontSize: 11, fontWeight: '700', color: C.sub },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   company: { fontSize: 15, fontWeight: '600', flexShrink: 1 },
   title: { fontSize: 14, color: C.ink, lineHeight: 21, marginTop: 2 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginTop: 2 },
-  tag: { fontSize: 11.5, color: C.ai, borderWidth: 1, borderColor: '#cfe0ff', paddingHorizontal: 6, paddingVertical: 1, borderRadius: 4, overflow: 'hidden' },
+  tag: { fontSize: 11.5, color: C.ai, borderWidth: 1, borderColor: C.aiLine, backgroundColor: C.card, paddingHorizontal: 6, paddingVertical: 1, borderRadius: 4, overflow: 'hidden' },
   metaT: { fontSize: 12, color: C.faint },
   more: { fontSize: 12, color: C.ai, marginLeft: 4 },
   cd: { fontSize: 12.5, fontWeight: '600', marginTop: 2 },
-  cdPill: { backgroundColor: C.wash, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
-  cdT: { fontSize: 12.5, fontWeight: '700' },
+  cdPill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, borderWidth: 1, borderColor: 'transparent' },
+  cdT: { fontSize: 12, fontWeight: '700' },
   badge: { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3, alignSelf: 'flex-start' },
   badgeT: { fontSize: 12, fontWeight: '600' },
 
   fav: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: C.shu, borderRadius: 999, paddingHorizontal: 16, minHeight: 40, alignSelf: 'flex-start', backgroundColor: C.card },
   favT: { color: C.shu, fontWeight: '600', fontSize: 14 },
 
-  book: { backgroundColor: C.aiSoft, borderRadius: 14, padding: 20 },
+  book: { backgroundColor: C.aiSoft, borderRadius: 14, padding: 20, borderWidth: 1, borderColor: C.aiLine },
   bookIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   bookH: { fontSize: 16, fontWeight: '700' },
   bookB: { fontSize: 14, lineHeight: 21, color: C.sub, marginTop: 6 },

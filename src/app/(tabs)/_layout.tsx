@@ -31,8 +31,8 @@ function NavBar({ state }: any) {
         <View style={{ paddingHorizontal: 10, marginBottom: 28 }}><Brand /></View>
         {items.map(({ key, it, on, go, badge }: any) => (
           <Pressable key={key} onPress={go} accessibilityRole="tab" accessibilityState={{ selected: on }} style={({ hovered }: any) => [s.sItem, on && s.sOn, hovered && !on && { backgroundColor: C.wash }]}>
-            <Ionicons name={on ? it.on : it.icon} size={19} color={on ? C.ai : C.sub} />
-            <T style={[s.sT, on && { color: C.ai, fontWeight: '600' }]}>{it.label}</T>
+            <Ionicons name={on ? it.on : it.icon} size={19} color={on ? C.shu : C.sub} />
+            <T style={[s.sT, on && { color: C.shuDeep, fontWeight: '600' }]}>{it.label}</T>
             {badge ? <T style={s.badge}>{badge}</T> : null}
           </Pressable>
         ))}
@@ -45,10 +45,10 @@ function NavBar({ state }: any) {
       {items.map(({ key, it, on, go, badge }: any) => (
         <Pressable key={key} onPress={go} accessibilityRole="tab" accessibilityState={{ selected: on }} style={s.bItem}>
           <View>
-            <Ionicons name={on ? it.on : it.icon} size={22} color={on ? C.ai : C.faint} />
+            <Ionicons name={on ? it.on : it.icon} size={22} color={on ? C.shu : C.faint} />
             {badge ? <View style={s.bDot} /> : null}
           </View>
-          <T style={[s.bT, on && { color: C.ai }]}>{it.label}</T>
+          <T style={[s.bT, on && { color: C.shuDeep }]}>{it.label}</T>
         </Pressable>
       ))}
     </View>
@@ -73,7 +73,7 @@ export default function TabsLayout() {
 const s = StyleSheet.create({
   side: { width: 228, paddingTop: 28, paddingHorizontal: 14, backgroundColor: C.card, borderRightWidth: 1, borderRightColor: C.line, gap: 2 },
   sItem: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 44, paddingHorizontal: 12, borderRadius: 8 },
-  sOn: { backgroundColor: C.aiSoft },
+  sOn: { backgroundColor: C.shuSoft },
   sT: { fontSize: 14.5, fontWeight: '400', color: C.sub },
   badge: { marginLeft: 'auto', fontSize: 12, fontWeight: '700', color: '#fff', backgroundColor: C.shu, borderRadius: 999, paddingHorizontal: 7, paddingVertical: 1, overflow: 'hidden' },
   note: { marginTop: 'auto', marginBottom: 24, fontSize: 11.5, lineHeight: 18, color: C.faint, paddingHorizontal: 10 },

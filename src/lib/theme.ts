@@ -1,20 +1,24 @@
 import { Platform, useWindowDimensions } from 'react-native';
 
-// 配色：白地に青を基調。赤（コーラル）は「締切が迫っている」ことだけに使う
+// 配色：白地にオレンジ（メイン）と緑（サブ）。
+// 締切の近さはオレンジの濃さで、受付中・受付前などの状態は緑で示す
 export const C = {
   ink: '#2d3138',
   sub: '#666c75',
   faint: '#9aa0a8',
-  line: '#e6e9ee',
+  line: '#e8e6e3',
   paper: '#ffffff',
   card: '#ffffff',
-  shu: '#ef5350',
-  shuSoft: '#fff1f0',
-  ai: '#1a6dff',
-  aiSoft: '#edf4ff',
-  green: '#11a46e',
-  greenSoft: '#e9f8f1',
-  wash: '#f5f7fa',
+  shu: '#f27a1a', // メイン：オレンジ
+  shuDeep: '#d9600a',
+  shuSoft: '#fff3e8',
+  shuLine: '#ffd3ad',
+  ai: '#16a06c', // サブ：緑
+  aiSoft: '#e9f7f0',
+  aiLine: '#bfe6d2',
+  green: '#16a06c',
+  greenSoft: '#e9f7f0',
+  wash: '#f6f6f4',
 };
 export const FONT = Platform.select({
   web: '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif',

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
-import { Badge, BookingCard, Empty, FollowButton, Logo, Screen, Section, T } from '../../components/ui';
+import { Badge, BookingCard, Empty, FollowButton, Screen, Section, T } from '../../components/ui';
 import { bySlug, dayDiff, fmt, statusOf } from '../../lib/data';
 import { C } from '../../lib/theme';
 
@@ -15,9 +15,9 @@ export default function CompanyScreen() {
     <Screen aside={<BookingCard />}>
       <Stack.Screen options={{ title: c.name }} />
       <View style={s.hero}>
-        <Logo c={c} size={64} />
+        <View style={s.rank}><T style={s.rankN}>{c.rank}</T><T style={s.rankL}>位</T></View>
         <View style={{ flex: 1 }}>
-          <T style={s.ind}>{c.industry}・人気ランキング{c.rank}位</T>
+          <T style={s.ind}>{c.industry}・就職人気ランキング{c.rank}位</T>
           <T style={s.name}>{c.name}</T>
         </View>
       </View>
@@ -29,7 +29,7 @@ export default function CompanyScreen() {
         </Pressable>
       </View>
 
-      <Section title="締切・日程" count={evs.length}>
+      <Section title="締切・日程" count={evs.length} band="warm">
         {evs.length ? evs.map((e) => {
           const stt = statusOf(e);
           const d = dayDiff(e.deadline);
@@ -60,7 +60,7 @@ export default function CompanyScreen() {
 
 const s = StyleSheet.create({
   hero: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 4 },
-  rank: { width: 64, height: 64, borderRadius: 18, backgroundColor: C.ink, alignItems: 'center', justifyContent: 'center', flexDirection: 'row' },
+  rank: { width: 64, height: 64, borderRadius: 14, backgroundColor: C.shu, alignItems: 'center', justifyContent: 'center', flexDirection: 'row' },
   rankN: { color: '#fff', fontSize: 26, fontWeight: '700' },
   rankL: { color: '#fff', fontSize: 12, fontWeight: '600', marginTop: 8 },
   ind: { fontSize: 13, color: C.sub },

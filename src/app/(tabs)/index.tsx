@@ -29,23 +29,23 @@ export default function DeadlinesScreen() {
 
   return (
     <Screen aside={<BookingCard />}>
-      <PageHead title="締切が近い順" sub={`${todayLabel()}時点｜${meta.gradYear % 100}卒向け・人気企業${30}社の公式採用ページから`} />
-
-      <View style={[s.stats, !L.side && { gap: 8 }]}>
-        <Stat n={today.length} label="今日まで" tone="shu" />
-        <Stat n={week.length} label="7日以内" tone="ink" />
-        <Stat n={upcoming.length} label="これから受付" tone="ai" />
-      </View>
+      <PageHead title="締切が近い順" sub={`${todayLabel()}時点｜${meta.gradYear % 100}卒向け・人気企業30社の公式採用ページから`}>
+        <View style={[s.stats, !L.side && { gap: 8 }]}>
+          <Stat n={today.length} label="今日まで" tone="shu" />
+          <Stat n={week.length} label="7日以内" tone="ink" />
+          <Stat n={upcoming.length} label="受付前" tone="ai" />
+        </View>
+      </PageHead>
 
       <FilterBar />
 
       {!open.length && !upcoming.length ? (
         <View style={{ marginTop: 24 }}><Empty>条件に合う締切はありません。{'\n'}絞り込みを減らすと表示されます。</Empty></View>
       ) : null}
-      {today.length ? <Section title="今日まで" count={today.length} tone="shu">{rows(today)}</Section> : null}
-      {week.length ? <Section title="7日以内" count={week.length}>{rows(week)}</Section> : null}
-      {later.length ? <Section title="8日以降" count={later.length}>{rows(later)}</Section> : null}
-      {upcoming.length ? <Section title="これから受付" count={upcoming.length} tone="ai">{rows(upcoming)}</Section> : null}
+      {today.length ? <Section title="今日まで" count={today.length} band="hot" note="今日中に応募が必要です">{rows(today)}</Section> : null}
+      {week.length ? <Section title="7日以内" count={week.length} band="warm">{rows(week)}</Section> : null}
+      {later.length ? <Section title="8日以降" count={later.length} band="plain">{rows(later)}</Section> : null}
+      {upcoming.length ? <Section title="これから受付" count={upcoming.length} band="green" note="受付開始日を表示">{rows(upcoming)}</Section> : null}
 
       <T style={s.foot}>日程は各社の公式採用ページで確認したものです（確認日 {meta.checkedAt}）。応募前に必ず各社のページでご確認ください。</T>
     </Screen>
@@ -53,8 +53,8 @@ export default function DeadlinesScreen() {
 }
 
 const s = StyleSheet.create({
-  stats: { flexDirection: 'row', gap: 12, marginBottom: 14 },
-  stat: { flex: 1, backgroundColor: C.card, borderRadius: 10, paddingVertical: 12, paddingHorizontal: 14, borderWidth: 1, borderColor: C.line },
+  stats: { flexDirection: 'row', gap: 12 },
+  stat: { flex: 1, backgroundColor: C.card, borderRadius: 10, paddingVertical: 12, paddingHorizontal: 14 },
   statN: { fontSize: 26, fontWeight: '700', lineHeight: 32, marginTop: 2 },
   statU: { fontSize: 13, fontWeight: '400', color: C.sub },
   statL: { fontSize: 12.5, color: C.sub },

@@ -35,7 +35,7 @@ export default function CalendarScreen() {
   const cellH = L.side ? 84 : 58;
 
   const list = (
-    <Section title={`${sm}月${sd}日（${WEEKDAY[new Date(Date.UTC(ty, sm - 1, sd)).getUTCDay()]}）が締切`} count={selEvs.length}>
+    <Section title={`${sm}月${sd}日（${WEEKDAY[new Date(Date.UTC(ty, sm - 1, sd)).getUTCDay()]}）が締切`} count={selEvs.length} band="warm">
       {selEvs.length ? selEvs.map((e) => <EventRow key={e.company.slug + e.title} ev={e} />) : <Empty icon="calendar-clear-outline">この日が締切の選考はありません。{'\n'}印のある日を押してください。</Empty>}
     </Section>
   );
@@ -77,7 +77,7 @@ export default function CalendarScreen() {
                     </T>
                   ) : (
                     <View style={s.dots}>
-                      {evs.slice(0, 3).map((e, j) => <View key={j} style={[s.dotS, { backgroundColor: on ? '#fff' : isFollowed(e.company.slug) ? C.shu : e.status === 'closed' ? C.faint : C.ai }]} />)}
+                      {evs.slice(0, 3).map((e, j) => <View key={j} style={[s.dotS, { backgroundColor: on ? '#fff' : isFollowed(e.company.slug) ? C.shu : e.status === 'closed' ? C.faint : C.shu }]} />)}
                     </View>
                   )
                 ) : null}
@@ -102,10 +102,10 @@ const s = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   wd: { width: '14.2857%', textAlign: 'center', fontSize: 12, color: C.sub, paddingVertical: 6 },
   cell: { width: '14.2857%', alignItems: 'center', paddingTop: 6, borderRadius: 12, gap: 4 },
-  cellOn: { backgroundColor: C.ai },
+  cellOn: { backgroundColor: C.shu },
   num: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   d: { fontSize: 14, fontWeight: '400' },
   dots: { flexDirection: 'row', gap: 3 },
   dotS: { width: 6, height: 6, borderRadius: 3 },
-  cname: { fontSize: 11, fontWeight: '400', color: C.ai, backgroundColor: C.aiSoft, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, maxWidth: '94%', overflow: 'hidden' },
+  cname: { fontSize: 11, fontWeight: '400', color: C.shuDeep, backgroundColor: C.shuSoft, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, maxWidth: '94%', overflow: 'hidden' },
 });
