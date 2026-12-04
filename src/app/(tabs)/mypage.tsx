@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { BookingCard, Empty, EventRow, PageHead, Screen, Section, T } from '../../components/ui';
-import { allEvents, bySlug } from '../../lib/data';
+import { BookingCard, Empty, EventRow, FollowButton, H, IndustryIcon, PageHead, RankingCard, Screen, Section, T } from '../../components/ui';
+import { allEvents, bySlug, companies } from '../../lib/data';
 import { usePrefs } from '../../lib/prefs';
 import { C } from '../../lib/theme';
 
@@ -13,7 +13,7 @@ export default function MyPage() {
   const noDates = fol.filter((c) => !c.events.length);
 
   return (
-    <Screen aside={<BookingCard />}>
+    <Screen aside={<><BookingCard /><RankingCard /></>}>
       <PageHead title="フォロー中" sub={`${fol.length}社をフォローしています`} />
       <View style={s.notice}>
         <Ionicons name="notifications" size={20} color={C.ai} />
@@ -29,6 +29,19 @@ export default function MyPage() {
             まだフォローしていません。{'\n'}
             <Link href="/companies" style={{ color: C.ai, fontWeight: '600' }}>企業一覧</Link>で「フォロー」を押すと、ここにまとまります。
           </Empty>
+          <H style={{ fontSize: 16, marginTop: 24, marginBottom: 12 }}>人気企業からフォローを始める</H>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            {companies.slice(0, 6).map((c) => (
+              <View key={c.slug} style={s.pick}>
+                <IndustryIcon name={c.industry} size={28} />
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <T style={{ fontSize: 14, fontWeight: '600' }} numberOfLines={1}>{c.name}</T>
+                  <T style={{ fontSize: 12, color: C.faint }}>{c.industry}・{c.rank}位</T>
+                </View>
+                <FollowButton slug={c.slug} small />
+              </View>
+            ))}
+          </View>
         </View>
       ) : (
         <>
@@ -52,6 +65,7 @@ export default function MyPage() {
 }
 
 const s = StyleSheet.create({
+  pick: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 12, flexGrow: 1, flexBasis: 300 },
   notice: { flexDirection: 'row', gap: 12, backgroundColor: C.aiSoft, borderRadius: 10, padding: 16 },
   nh: { fontSize: 14.5, fontWeight: '600', color: C.ai },
   nb: { fontSize: 13.5, lineHeight: 20, color: C.sub, marginTop: 4 },

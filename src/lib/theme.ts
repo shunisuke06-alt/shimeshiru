@@ -38,3 +38,27 @@ export function useLayout() {
 
 // 個別面談の予約ページ（Spir）。URLが決まったら差し替える
 export const BOOKING_URL = 'https://spirinc.com/';
+
+// 見出し用の書体（Webのみ読み込む）。アプリでは端末の標準書体
+export const FONT_HEAD = Platform.select({
+  web: '"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif',
+  default: undefined,
+});
+
+// 業界ごとの色とアイコン。ロゴの代わりにカードを見分ける目印にする
+export const INDUSTRY: Record<string, { color: string; icon: string }> = {
+  商社: { color: '#2f7fc8', icon: 'earth' },
+  金融: { color: '#1f9d8b', icon: 'cash' },
+  航空: { color: '#3d8fe6', icon: 'airplane' },
+  広告: { color: '#e5673d', icon: 'megaphone' },
+  印刷: { color: '#8a6a58', icon: 'print' },
+  メーカー: { color: '#6b62c9', icon: 'construct' },
+  食品: { color: '#df962a', icon: 'restaurant' },
+  IT: { color: '#178fb0', icon: 'laptop' },
+  ゲーム: { color: '#cf4fa8', icon: 'game-controller' },
+  ホテル: { color: '#a9813f', icon: 'bed' },
+  出版: { color: '#c34877', icon: 'book' },
+  新聞: { color: '#546e7a', icon: 'newspaper' },
+  食品卸: { color: '#6fa232', icon: 'cart' },
+};
+export const industryOf = (name: string) => INDUSTRY[name] ?? { color: '#7a7f87', icon: 'business' };

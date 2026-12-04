@@ -2,15 +2,31 @@ import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import { dayDiff, industries, jst, kinds, STATUS_LABEL, timeOf, WEEKDAY, type Ev, type Status } from '../lib/data';
+import { companies, dayDiff, industries, jst, kinds, STATUS_LABEL, timeOf, WEEKDAY, type Ev, type Status } from '../lib/data';
+
+const companiesTop = (n: number) => [...companies].sort((a, b) => a.rank - b.rank).slice(0, n);
 import { usePrefs } from '../lib/prefs';
-import { BOOKING_URL, C, FONT, shadow, useLayout } from '../lib/theme';
+import { BOOKING_URL, C, FONT, FONT_HEAD, industryOf, shadow, useLayout } from '../lib/theme';
+import { LogoMark, TalkArt } from './art';
 
 export type IconName = keyof typeof Ionicons.glyphMap;
 
 // 文字はすべてこのTを通す（Webで和文フォントをそろえるため）
 export function T(props: React.ComponentProps<typeof Text>) {
   return <Text {...props} style={[{ fontFamily: FONT, color: C.ink }, props.style]} />;
+}
+
+export function H(props: React.ComponentProps<typeof Text>) {
+  return <Text {...props} style={[{ fontFamily: FONT_HEAD, color: C.ink, fontWeight: '700' }, props.style]} />;
+}
+
+export function IndustryIcon({ name, size = 22 }: { name: string; size?: number }) {
+  const m = industryOf(name);
+  return (
+    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: m.color, alignItems: 'center', justifyContent: 'center' }}>
+      <Ionicons name={m.icon as IconName} size={size * 0.56} color="#fff" />
+    </View>
+  );
 }
 
 /* ---------- 画面の骨組み ---------- */
@@ -33,7 +49,7 @@ export function PageHead({ title, sub, children }: { title: string; sub?: string
       {!L.side ? <View style={{ marginBottom: 12 }}><Brand compact /></View> : null}
       <View style={st.hero}>
         <View style={st.heroBar} />
-        <T style={st.h1}>{title}</T>
+        <H style={st.h1}>{title}</H>
         {sub ? <T style={st.sub}>{sub}</T> : null}
         {children ? <View style={{ marginTop: 16 }}>{children}</View> : null}
       </View>
@@ -44,12 +60,10 @@ export function PageHead({ title, sub, children }: { title: string; sub?: string
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-      <View style={[st.mark, compact && { width: 30, height: 30, borderRadius: 9 }]}>
-        <T style={[st.markT, compact && { fontSize: 17 }]}>〆</T>
-      </View>
+      <View style={{ width: compact ? 32 : 40, height: compact ? 32 : 40 }}><LogoMark size={compact ? 32 : 40} /></View>
       <View>
-        <T style={[st.brand, compact && { fontSize: 17 }]}>シメシル</T>
-        {!compact ? <T style={st.brandSub}>締切を、知る。</T> : null}
+        <H style={[st.brand, compact && { fontSize: 18 }]}>シメシル</H>
+        {!compact ? <T style={st.brandSub}>締切が、ひと目でわかる</T> : null}
       </View>
     </View>
   );
@@ -69,7 +83,7 @@ export function Section({ title, count, band = 'plain', note, children }: { titl
     <View style={{ marginTop: 24 }}>
       <View style={[st.band, { backgroundColor: b.bg }]}>
         <Ionicons name={b.icon} size={17} color={b.fg} />
-        <T style={[st.bandT, { color: b.fg }]}>{title}</T>
+        <H style={[st.bandT, { color: b.fg }]}>{title}</H>
         {count != null ? <View style={[st.bandPill, { backgroundColor: b.pill }]}><T style={[st.bandPillT, { color: b.pillT }]}>{count}件</T></View> : null}
         {note ? <T style={[st.bandNote, { color: b.fg }]} numberOfLines={1}>{note}</T> : null}
       </View>
@@ -186,6 +200,7 @@ export function EventRow({ ev, more = 0 }: { ev: Ev; more?: number }) {
           </View>
           <View style={{ flex: 1, minWidth: 0 }}>
             <View style={st.rowTop}>
+              <IndustryIcon name={ev.company.industry} size={20} />
               <T style={st.company} numberOfLines={1}>{ev.company.name}</T>
               {isFollowed(ev.company.slug) ? <Ionicons name="star" size={13} color={C.shu} /> : null}
               <View style={{ marginLeft: 'auto' }}><Countdown ev={ev} /></View>
@@ -193,7 +208,8 @@ export function EventRow({ ev, more = 0 }: { ev: Ev; more?: number }) {
             <T style={st.title} numberOfLines={2}>{ev.title}</T>
             <View style={st.meta}>
               <T style={st.tag}>{ev.kind}</T>
-              <T style={st.metaT}>{ev.company.industry}・{timeOf(ev.deadline)}締切</T>
+              <T style={[st.metaT, { color: industryOf(ev.company.industry).color }]}>{ev.company.industry}</T>
+              <T style={st.metaT}>{timeOf(ev.deadline)}締切</T>
               {more > 0 ? <T style={st.more}>ほか{more}件の締切</T> : null}
             </View>
           </View>
@@ -217,14 +233,36 @@ export function FollowButton({ slug, style, small }: { slug: string; style?: Vie
 /* ---------- 面談予約 ---------- */
 export function BookingCard() {
   return (
-    <View style={[st.book, shadow]}>
-      <View style={st.bookIcon}><Ionicons name="chatbubbles" size={20} color={C.ai} /></View>
-      <T style={st.bookH}>締切に間に合うか、不安なら</T>
+    <View style={st.book}>
+      <View style={{ alignItems: 'center', marginBottom: 6 }}><TalkArt size={80} /></View>
+      <H style={st.bookH}>締切に間に合うか、不安なら</H>
       <T style={st.bookB}>志望企業の選考スケジュールに合わせて、ES・面接の対策を一緒に組み立てます。</T>
       <Pressable onPress={() => Linking.openURL(BOOKING_URL)} accessibilityRole="link" style={({ hovered }: any) => [st.bookBtn, hovered && { opacity: 0.9 }]}>
         <Ionicons name="calendar-outline" size={17} color="#fff" />
         <T style={st.bookBtnT}>個別面談の日程を選ぶ</T>
       </Pressable>
+    </View>
+  );
+}
+
+// 右の欄：人気ランキングの上位
+export function RankingCard({ limit = 8 }: { limit?: number }) {
+  return (
+    <View style={st.side}>
+      <View style={st.sideHead}><Ionicons name="trophy" size={16} color={C.shu} /><H style={st.sideH}>人気企業ランキング</H></View>
+      {companiesTop(limit).map((c, i) => (
+        <Link key={c.slug} href={{ pathname: '/company/[slug]', params: { slug: c.slug } }} asChild>
+          <Pressable>
+            <View style={[st.rankRow, i > 0 && { borderTopWidth: 1, borderTopColor: C.line }]}>
+              <T style={[st.rankNo, i < 3 && { color: '#fff', backgroundColor: C.shu }]}>{c.rank}</T>
+              <IndustryIcon name={c.industry} size={18} />
+              <T style={st.rankName} numberOfLines={1}>{c.name}</T>
+              <T style={st.rankInd}>{c.industry}</T>
+            </View>
+          </Pressable>
+        </Link>
+      ))}
+      <Link href="/companies" style={st.sideMore}>すべての企業を見る</Link>
     </View>
   );
 }
@@ -242,7 +280,7 @@ export const st = StyleSheet.create({
   hero: { backgroundColor: C.shuSoft, borderRadius: 14, paddingVertical: 20, paddingHorizontal: 22, overflow: 'hidden' },
   heroBar: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 5, backgroundColor: C.shu },
   band: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 14 },
-  bandT: { fontSize: 15.5, fontWeight: '700' },
+  bandT: { fontSize: 16 },
   bandPill: { borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 },
   bandPillT: { fontSize: 12, fontWeight: '600' },
   bandNote: { marginLeft: 'auto', fontSize: 12, opacity: 0.85, flexShrink: 1 },
@@ -250,14 +288,22 @@ export const st = StyleSheet.create({
   dateM: { fontSize: 10.5, fontWeight: '600' },
   dateD: { fontSize: 21, fontWeight: '700', lineHeight: 25 },
   dateW: { fontSize: 10.5 },
+  side: { backgroundColor: C.card, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 16 },
+  sideHead: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
+  sideH: { fontSize: 15 },
+  rankRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 9 },
+  rankNo: { width: 22, height: 22, borderRadius: 6, textAlign: 'center', lineHeight: 22, fontSize: 12, fontWeight: '700', color: C.sub, backgroundColor: C.wash, overflow: 'hidden' },
+  rankName: { flex: 1, fontSize: 13.5 },
+  rankInd: { fontSize: 11.5, color: C.faint },
+  sideMore: { marginTop: 8, fontSize: 13, color: C.shuDeep, fontFamily: FONT as any },
   wrap: { width: '100%', maxWidth: 760, alignSelf: 'center', flexDirection: 'row', gap: 32, alignItems: 'flex-start' },
-  aside: { width: 300, gap: 16, position: 'sticky' as any, top: 0 },
-  h1: { fontSize: 24, fontWeight: '700', lineHeight: 34 },
+  aside: { width: 300, gap: 16 },
+  h1: { fontSize: 26, lineHeight: 36 },
   h2: { fontSize: 17, fontWeight: '700' },
   sub: { fontSize: 13.5, color: C.sub, marginTop: 4, lineHeight: 21 },
   mark: { width: 38, height: 38, borderRadius: 11, backgroundColor: C.shu, alignItems: 'center', justifyContent: 'center' },
   markT: { color: '#fff', fontSize: 22, fontWeight: '700', marginTop: -2 },
-  brand: { fontSize: 19, fontWeight: '700', letterSpacing: 1, color: C.ink },
+  brand: { fontSize: 20, letterSpacing: 1.5 },
   brandSub: { fontSize: 11, color: C.sub, marginTop: 1, letterSpacing: 1 },
   secHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   dot: { width: 8, height: 8, borderRadius: 4 },
@@ -297,8 +343,8 @@ export const st = StyleSheet.create({
 
   book: { backgroundColor: C.aiSoft, borderRadius: 14, padding: 20, borderWidth: 1, borderColor: C.aiLine },
   bookIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  bookH: { fontSize: 16, fontWeight: '700' },
-  bookB: { fontSize: 14, lineHeight: 21, color: C.sub, marginTop: 6 },
+  bookH: { fontSize: 16, textAlign: 'center' },
+  bookB: { fontSize: 13.5, lineHeight: 21, color: C.sub, marginTop: 6, textAlign: 'center' },
   bookBtn: { flexDirection: 'row', gap: 8, backgroundColor: C.shu, borderRadius: 999, minHeight: 48, justifyContent: 'center', alignItems: 'center', marginTop: 16 },
   bookBtnT: { color: '#fff', fontSize: 15, fontWeight: '700' },
 
