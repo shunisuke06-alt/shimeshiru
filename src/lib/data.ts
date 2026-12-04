@@ -91,3 +91,20 @@ export function grouped(list: Ev[]) {
   }
   return [...seen.values()];
 }
+
+// 日本時間の暦日で「今日から何日後が締切か」（今日=0）
+export function dayDiff(s: string, now = new Date()) {
+  const a = Date.parse(jstToday(now) + 'T00:00:00Z');
+  const b = Date.parse(dayKey(s) + 'T00:00:00Z');
+  return Math.round((b - a) / 86400e3);
+}
+
+export const WEEKDAY = ['日', '月', '火', '水', '木', '金', '土'];
+export function todayLabel(now = new Date()) {
+  const j = new Date(now.getTime() + 9 * 3600e3);
+  return `${j.getUTCMonth() + 1}月${j.getUTCDate()}日（${WEEKDAY[j.getUTCDay()]}）`;
+}
+export function timeOf(s: string) {
+  const t = jst(s);
+  return t.hh === 12 && t.mm === 0 ? '正午' : `${t.hh}:${String(t.mm).padStart(2, '0')}`;
+}

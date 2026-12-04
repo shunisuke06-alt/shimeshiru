@@ -1,44 +1,75 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
-import { Badge, Chip, FollowButton, H1, Screen, s } from '../../components/ui';
-import { companies, companyStatus, industries } from '../../lib/data';
+import { useState } from 'react';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Badge, Chip, Empty, FollowButton, PageHead, Screen, T } from '../../components/ui';
+import { companies, companyStatus, fmt, industries, statusOf } from '../../lib/data';
 import { usePrefs } from '../../lib/prefs';
-import { C } from '../../lib/theme';
+import { C, FONT, useLayout } from '../../lib/theme';
 
 export default function CompaniesScreen() {
   const { p, toggleInd } = usePrefs();
-  const list = companies.filter((c) => !p.inds.length || p.inds.includes(c.industry));
+  const L = useLayout();
+  const [q, setQ] = useState('');
+  const list = companies.filter((c) => (!p.inds.length || p.inds.includes(c.industry)) && (!q || c.name.includes(q)));
   return (
     <Screen>
-      <H1 sub="フォローすると、締切や日程が更新されたときにお知らせします（通知は準備中）">企業一覧（{list.length}社）</H1>
-      <View style={[s.chips, { marginBottom: 14 }]}>
-        {industries.map((i) => (
-          <Chip key={i} label={i} on={p.inds.includes(i)} onPress={() => toggleInd(i)} />
-        ))}
+      <PageHead title="企業一覧" sub="フォローした企業は、締切や日程が更新されたときにお知らせします（通知はアプリ版で提供予定）" />
+      <View style={s.search}>
+        <Ionicons name="search" size={17} color={C.faint} />
+        <TextInput value={q} onChangeText={setQ} placeholder="企業名で探す" placeholderTextColor={C.faint} style={s.input} />
       </View>
-      {list.map((c) => {
-        const st = companyStatus(c);
-        return (
-          <View key={c.slug} style={s.card}>
-            <Link href={{ pathname: '/company/[slug]', params: { slug: c.slug } }} asChild>
-              <Pressable>
-                <View style={s.rowTop}>
-                  <Text style={s.company}>
-                    <Text style={{ color: C.sub, fontSize: 13 }}>{c.rank}位　</Text>
-                    {c.name}
-                  </Text>
-                  <Text style={s.ind}>{c.industry}</Text>
-                </View>
-                <View style={s.rowBottom}>
-                  {st === 'none' ? <Text style={s.dl}>日程は未公開</Text> : <Badge status={st} />}
-                  {c.events.length ? <Text style={s.dl}>締切{c.events.length}件</Text> : null}
-                </View>
-              </Pressable>
-            </Link>
-            <FollowButton slug={c.slug} style={{ marginTop: 10 }} />
-          </View>
-        );
-      })}
+      <View style={s.chips}>
+        {industries.map((i) => <Chip key={i} label={i} on={p.inds.includes(i)} onPress={() => toggleInd(i)} />)}
+      </View>
+      <T style={s.n}>{list.length}社</T>
+      {!list.length ? <Empty>該当する企業がありません。</Empty> : null}
+      <View style={s.grid}>
+        {list.map((c) => {
+          const stt = companyStatus(c);
+          const next = c.events.filter((e) => statusOf(e) !== 'closed')[0];
+          return (
+            <View key={c.slug} style={[s.card, { width: L.side ? '48.8%' : '100%' }]}>
+              <Link href={{ pathname: '/company/[slug]', params: { slug: c.slug } }} asChild>
+                <Pressable>
+                  <View style={{ gap: 8 }}>
+                  <View style={s.top}>
+                    <View style={s.rank}><T style={s.rankT}>{c.rank}</T></View>
+                    <View style={{ flex: 1 }}>
+                      <T style={s.name} numberOfLines={1}>{c.name}</T>
+                      <T style={s.ind}>{c.industry}</T>
+                    </View>
+                    <Ionicons name="chevron-forward" size={18} color={C.faint} />
+                  </View>
+                  <View style={s.status}>
+                    {stt === 'none' ? <T style={s.none}>日程は未公開</T> : <Badge status={stt} />}
+                    {next ? <T style={s.next} numberOfLines={1}>次の締切 {fmt(next.deadline)}</T> : null}
+                  </View>
+                  </View>
+                </Pressable>
+              </Link>
+              <FollowButton slug={c.slug} small style={{ marginTop: 12 }} />
+            </View>
+          );
+        })}
+      </View>
     </Screen>
   );
 }
+
+const s = StyleSheet.create({
+  search: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 14, paddingHorizontal: 14, height: 46 },
+  input: { flex: 1, fontSize: 16, color: C.ink, fontFamily: FONT, outlineStyle: 'none' as any, height: '100%' },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 12 },
+  n: { fontSize: 13, color: C.faint, fontWeight: '800', marginTop: 18, marginBottom: 10 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between' },
+  card: { backgroundColor: C.card, borderRadius: 16, padding: 16, borderWidth: 1, borderColor: C.line },
+  top: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  rank: { width: 34, height: 34, borderRadius: 10, backgroundColor: C.wash, alignItems: 'center', justifyContent: 'center' },
+  rankT: { fontSize: 14, fontWeight: '900', color: C.sub },
+  name: { fontSize: 16, fontWeight: '800' },
+  ind: { fontSize: 12.5, color: C.sub, marginTop: 1 },
+  status: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  none: { fontSize: 12.5, color: C.faint, fontWeight: '700' },
+  next: { fontSize: 13, color: C.sub, flexShrink: 1 },
+});

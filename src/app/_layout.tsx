@@ -14,6 +14,7 @@ export default function RootLayout() {
           headerTitleStyle: { fontWeight: '800' },
           contentStyle: { backgroundColor: C.paper },
           headerBackTitle: '戻る',
+          headerShadowVisible: false,
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'シメシル' }} />

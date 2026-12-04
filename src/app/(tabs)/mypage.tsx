@@ -1,6 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
-import { Text, View } from 'react-native';
-import { BookingCard, Empty, EventRow, H1, H2, Screen, s } from '../../components/ui';
+import { StyleSheet, View } from 'react-native';
+import { BookingCard, Empty, EventRow, PageHead, Screen, Section, T } from '../../components/ui';
 import { allEvents, bySlug } from '../../lib/data';
 import { usePrefs } from '../../lib/prefs';
 import { C } from '../../lib/theme';
@@ -12,33 +13,48 @@ export default function MyPage() {
   const noDates = fol.filter((c) => !c.events.length);
 
   return (
-    <Screen>
-      <H1 sub="フォロー中の企業の締切をまとめて確認できます">フォロー中（{fol.length}社）</H1>
-
-      <View style={[s.card, { backgroundColor: C.aiSoft, borderColor: C.aiSoft }]}>
-        <Text style={{ fontWeight: '800', color: C.ai, fontSize: 15 }}>更新のお知らせ（準備中）</Text>
-        <Text style={[s.sub, { color: C.ink }]}>アプリ版では、フォロー中の企業の締切や日程が更新されたときに、プッシュ通知でお知らせします。同じ日の更新は1通にまとめます。</Text>
+    <Screen aside={<BookingCard />}>
+      <PageHead title="フォロー中" sub={`${fol.length}社をフォローしています`} />
+      <View style={s.notice}>
+        <Ionicons name="notifications" size={20} color={C.ai} />
+        <View style={{ flex: 1 }}>
+          <T style={s.nh}>更新のお知らせ（アプリ版で提供予定）</T>
+          <T style={s.nb}>フォロー中の企業の締切や日程が更新されたら、プッシュ通知でお知らせします。同じ日の更新は1通にまとめます。</T>
+        </View>
       </View>
 
       {!fol.length ? (
-        <Empty>
-          まだフォローしていません。{'\n'}
-          <Link href="/companies" style={{ color: C.ai, fontWeight: '800', textDecorationLine: 'underline' }}>企業一覧</Link>
-          から「☆ フォロー」を押してください。
-        </Empty>
+        <View style={{ marginTop: 20 }}>
+          <Empty icon="star-outline">
+            まだフォローしていません。{'\n'}
+            <Link href="/companies" style={{ color: C.ai, fontWeight: '800' }}>企業一覧</Link>で「フォロー」を押すと、ここにまとまります。
+          </Empty>
+        </View>
       ) : (
         <>
-          <H2>受付中・これから受付</H2>
-          {evs.length ? evs.map((e) => <EventRow key={e.company.slug + e.title} ev={e} />) : <Empty>フォロー中の企業に、受付中・受付前の締切はありません。</Empty>}
+          <Section title="受付中・これから受付" count={evs.length}>
+            {evs.length ? evs.map((e) => <EventRow key={e.company.slug + e.title} ev={e} />) : <Empty>フォロー中の企業に、受付中・受付前の締切はありません。</Empty>}
+          </Section>
           {noDates.length ? (
-            <>
-              <H2>日程が未公開の企業</H2>
-              <Text style={s.sub}>{noDates.map((c) => c.name).join('、')}{'\n'}公開されたらお知らせします。</Text>
-            </>
+            <Section title="日程が未公開" count={noDates.length}>
+              <View style={s.pills}>
+                {noDates.map((c) => (
+                  <Link key={c.slug} href={{ pathname: '/company/[slug]', params: { slug: c.slug } }} style={s.pill}>{c.name}</Link>
+                ))}
+              </View>
+              <T style={s.nb}>日程が公開されたらお知らせします。</T>
+            </Section>
           ) : null}
         </>
       )}
-      <BookingCard />
     </Screen>
   );
 }
+
+const s = StyleSheet.create({
+  notice: { flexDirection: 'row', gap: 12, backgroundColor: C.aiSoft, borderRadius: 16, padding: 16 },
+  nh: { fontSize: 14.5, fontWeight: '800', color: C.ai },
+  nb: { fontSize: 13.5, lineHeight: 20, color: C.sub, marginTop: 4 },
+  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  pill: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, fontSize: 14, fontWeight: '700', color: C.ink },
+});
