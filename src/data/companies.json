@@ -1,0 +1,261 @@
+{
+  "checkedAt": "2026-12-04",
+  "gradYear": 2028,
+  "ranking": {
+    "name": "文化放送キャリアパートナーズ「2027入社希望者対象 就職活動[後半] 就職ブランドランキング」総合",
+    "publishedAt": "2026-09-07",
+    "url": "https://prtimes.jp/main/html/rd/p/000000085.000090419.html"
+  },
+  "companies": [
+    {
+      "rank": 1, "name": "伊藤忠商事", "slug": "itochu", "industry": "商社",
+      "recruitUrl": "https://career.itochu.co.jp/",
+      "summary": "2028年度新卒採用ではインターンシップを選考プロセスの一部と位置づけ。4月以降の選考日程は追って公開。",
+      "events": [
+        { "kind": "インターン", "title": "Winter Internship STEP1", "deadline": "2026-11-12T23:59", "source": "https://career.itochu.co.jp/student/internship/" },
+        { "kind": "インターン", "title": "Winter Internship STEP2", "deadline": "2026-11-19T23:59", "source": "https://career.itochu.co.jp/student/internship/" },
+        { "kind": "インターン", "title": "Winter Internship STEP3", "deadline": "2026-11-25T23:59", "source": "https://career.itochu.co.jp/student/internship/" },
+        { "kind": "インターン", "title": "Spring Internship STEP1", "opens": "2027-01-07T00:00", "deadline": "2027-01-28T23:59", "source": "https://career.itochu.co.jp/student/internship/" },
+        { "kind": "インターン", "title": "Spring Internship STEP2", "opens": "2027-01-07T00:00", "deadline": "2027-02-07T23:59", "source": "https://career.itochu.co.jp/student/internship/" },
+        { "kind": "インターン", "title": "Spring Internship STEP3", "opens": "2027-01-07T00:00", "deadline": "2027-02-14T23:59", "source": "https://career.itochu.co.jp/student/internship/" }
+      ]
+    },
+    {
+      "rank": 2, "name": "日本生命保険", "slug": "nissay", "industry": "金融",
+      "recruitUrl": "https://www.nissay-saiyo.com/",
+      "summary": "NISSAY INTERNSHIP 2028の受付を開始。各コースの日程・締切はマイページで案内。",
+      "events": []
+    },
+    {
+      "rank": 3, "name": "大和証券グループ", "slug": "daiwa", "industry": "金融",
+      "recruitUrl": "https://www.daiwa-grp-recruit.jp/",
+      "summary": "インターンの日程を公開中（年の記載なし）。本選考の28卒情報は未公開。",
+      "events": [
+        { "kind": "インターン", "title": "ホールセールコースインターン", "deadline": "2026-09-30T10:00", "source": "https://www.daiwa-grp-recruit.jp/internship/" },
+        { "kind": "インターン", "title": "資産コンサルタントコース 第5ターム", "deadline": "2026-11-17T10:00", "source": "https://www.daiwa-grp-recruit.jp/internship/" }
+      ]
+    },
+    {
+      "rank": 4, "name": "全日本空輸（ANA）", "slug": "ana", "industry": "航空",
+      "recruitUrl": "https://www.ana.co.jp/group/recruit/ana-recruit/",
+      "summary": "28卒向けマイページ（ANA Recruiting Runway 2028）の登録を案内中。日程は未公開。",
+      "events": []
+    },
+    {
+      "rank": 5, "name": "丸紅", "slug": "marubeni", "industry": "商社",
+      "recruitUrl": "https://www.marubeni-recruit.com/",
+      "summary": "2028年度入社向けプレエントリー受付中。本選考の日程は未公開。",
+      "events": [
+        { "kind": "インターン", "title": "Marubeni Winter Internship 2027（全学年対象）", "deadline": "2026-12-01T23:59", "source": "https://www.marubeni-recruit.com/internship" }
+      ]
+    },
+    {
+      "rank": 6, "name": "博報堂", "slug": "hakuhodo", "industry": "広告",
+      "recruitUrl": "https://hakusuku.jp/recruit/",
+      "summary": "2028年度は夏・冬・春の3つのタイミングで選考。春公募の日程は未公開。",
+      "events": [
+        { "kind": "インターン", "title": "冬ワークショップ（ビジネスデザイン篇）ES・課題・AI面談", "deadline": "2027-01-06T12:00", "source": "https://hakusuku.jp/recruit/information/" },
+        { "kind": "インターン", "title": "冬ワークショップ（ビジネスデザイン篇）適性検査", "deadline": "2027-01-07T12:00", "source": "https://hakusuku.jp/recruit/information/" },
+        { "kind": "本選考", "title": "2028年度デザイナー採用 エントリー", "opens": "2026-12-07T00:00", "deadline": "2027-01-07T12:00", "source": "https://hakusuku.jp/recruit/information/" }
+      ]
+    },
+    {
+      "rank": 7, "name": "住友商事", "slug": "sumitomocorp", "industry": "商社",
+      "recruitUrl": "https://sumitomocorp-recruiting.com/",
+      "summary": "2028年卒向けマイページを公開中。本選考の日程は未公開。",
+      "events": [
+        { "kind": "インターン", "title": "Sumisho Hands-on Internship 適性検査", "deadline": "2026-06-25T23:59", "note": "時刻の記載なし", "source": "https://sumitomocorp-recruiting.com/event/topics/article3/" }
+      ]
+    },
+    {
+      "rank": 8, "name": "大日本印刷", "slug": "dnp", "industry": "印刷",
+      "recruitUrl": "https://www.dnp.co.jp/recruit/newgraduates/",
+      "summary": "2028卒エントリー受付中。日程は未公開。",
+      "events": []
+    },
+    {
+      "rank": 9, "name": "バンダイ", "slug": "bandai", "industry": "メーカー",
+      "recruitUrl": "https://www.bandai.co.jp/recruit/grad/",
+      "summary": "2028年度の募集要項と選考スケジュールを公開。総合職1・総合職2で日程が異なる。",
+      "events": [
+        { "kind": "本選考", "title": "総合職2 エントリーシートWEBアップロード", "opens": "2026-12-17T00:00", "deadline": "2027-01-28T15:00", "source": "https://www.bandai.co.jp/recruit/grad/requirements/" },
+        { "kind": "本選考", "title": "総合職2 エントリーシート受付会予約", "opens": "2027-01-05T00:00", "deadline": "2027-01-29T15:00", "source": "https://www.bandai.co.jp/recruit/grad/requirements/" },
+        { "kind": "本選考", "title": "総合職1 エントリーシートWEBアップロード", "opens": "2027-01-18T00:00", "deadline": "2027-02-25T15:00", "source": "https://www.bandai.co.jp/recruit/grad/requirements/" },
+        { "kind": "本選考", "title": "総合職1 エントリーシート受付会予約", "opens": "2027-02-04T00:00", "deadline": "2027-02-26T15:00", "source": "https://www.bandai.co.jp/recruit/grad/requirements/" }
+      ]
+    },
+    {
+      "rank": 10, "name": "本田技研工業", "slug": "honda", "industry": "メーカー",
+      "recruitUrl": "https://www.honda-recruit.jp/",
+      "summary": "28卒マイページで新規イベントを募集中。日程・締切はマイページで案内。",
+      "events": []
+    },
+    {
+      "rank": 11, "name": "味の素", "slug": "ajinomoto", "industry": "食品",
+      "recruitUrl": "https://www.ajinomoto.co.jp/company/jp/recruit/fresh/",
+      "summary": "2028卒向けにページを更新（2026/11/12）。日程はマイページで案内。",
+      "events": []
+    },
+    {
+      "rank": 12, "name": "三菱商事", "slug": "mitsubishicorp", "industry": "商社",
+      "recruitUrl": "https://www.career-mc.com/newgraduate",
+      "summary": "2028年度入社 総合職3月選考の日程を公開。6月選考・バックオフィス職は詳細を追って案内。",
+      "events": [
+        { "kind": "本選考", "title": "総合職3月選考 基本情報登録・ES提出", "opens": "2027-01-07T00:00", "deadline": "2027-02-04T12:00", "source": "https://www.career-mc.com/newgraduate/recruit/process.html" },
+        { "kind": "本選考", "title": "総合職3月選考 AI面接", "opens": "2027-01-07T00:00", "deadline": "2027-02-04T15:00", "source": "https://www.career-mc.com/newgraduate/recruit/process.html" },
+        { "kind": "本選考", "title": "総合職3月選考 テストセンター受験", "opens": "2027-01-07T00:00", "deadline": "2027-02-09T23:59", "source": "https://www.career-mc.com/newgraduate/recruit/process.html" },
+        { "kind": "本選考", "title": "総合職3月選考 エントリー受付終了", "opens": "2027-01-07T00:00", "deadline": "2027-02-10T12:00", "source": "https://www.career-mc.com/newgraduate/recruit/process.html" }
+      ]
+    },
+    {
+      "rank": 13, "name": "Sky", "slug": "sky", "industry": "IT",
+      "recruitUrl": "https://www.sky-recruit.jp/",
+      "summary": "2028年卒業見込み向けのイベント・インターンを掲載。日程・締切は各詳細ページ。",
+      "events": []
+    },
+    {
+      "rank": 14, "name": "SMBC日興証券", "slug": "smbcnikko", "industry": "金融",
+      "recruitUrl": "https://www.smbcnikko.co.jp/recruit/student/",
+      "summary": "クオンツ・日興リサーチセンターのプログラムが受付中。締切は各詳細ページ。",
+      "events": []
+    },
+    {
+      "rank": 15, "name": "富士フイルムグループ", "slug": "fujifilm", "industry": "メーカー",
+      "recruitUrl": "https://careers.fujifilm.com/graduates/index.html",
+      "summary": "事務系のイベント・インターン情報を公開中。",
+      "events": [
+        { "kind": "インターン", "title": "事務系 January Internship", "deadline": "2026-11-24T12:00", "source": "https://fujifilm.i-web.jpn.com/2028/op/Event/information.html" },
+        { "kind": "本選考", "title": "事務系グローバル選考（オンライン選考）第2回", "deadline": "2026-11-25T12:00", "source": "https://fujifilm.i-web.jpn.com/2028/op/Event/information.html" },
+        { "kind": "イベント", "title": "事務系 FUJIFILMチャンネル第5弾 予約", "deadline": "2026-12-10T12:00", "source": "https://fujifilm.i-web.jpn.com/2028/op/Event/information.html" }
+      ]
+    },
+    {
+      "rank": 16, "name": "Daiichi Lifeグループ（第一生命）", "slug": "daiichilife", "industry": "金融",
+      "recruitUrl": "https://www.daiichilife-group-recruit.jp/newgraduate.html",
+      "summary": "28卒向けインターン情報ページあり。日程は確認中。",
+      "events": []
+    },
+    {
+      "rank": 17, "name": "任天堂", "slug": "nintendo", "industry": "ゲーム",
+      "recruitUrl": "https://www.nintendo.co.jp/jobs/recruit/index.html",
+      "summary": "理工系・デザイン系・サウンド系などのイベントを多数受付中（2026年12月〜2027年2月開催）。締切は各詳細ページ。",
+      "events": []
+    },
+    {
+      "rank": 18, "name": "三井物産", "slug": "mitsui", "industry": "商社",
+      "recruitUrl": "https://career.mitsui.com/recruit/internship/",
+      "summary": "28卒選考は2クール制。選考プロセスにインターンシップを組み込み。",
+      "events": [
+        { "kind": "本選考", "title": "第1クール テストセンター受検", "deadline": "2026-12-28T23:59", "source": "https://career.mitsui.com/recruit/internship/" },
+        { "kind": "本選考", "title": "第1クール 応募締切", "deadline": "2027-01-05T23:59", "source": "https://career.mitsui.com/recruit/internship/" },
+        { "kind": "本選考", "title": "第2クール 応募締切", "opens": "2027-02-15T00:00", "deadline": "2027-03-23T23:59", "note": "応募開始は2月中旬頃", "source": "https://career.mitsui.com/recruit/internship/" }
+      ]
+    },
+    {
+      "rank": 19, "name": "ソニー", "slug": "sony", "industry": "メーカー",
+      "recruitUrl": "https://www.sony.co.jp/recruit/internship/",
+      "summary": "夏インターンの受付は終了（2026/6/23）。冬の募集はなし。本選考の日程は2028卒採用サイトで案内。",
+      "events": []
+    },
+    {
+      "rank": 20, "name": "東京海上日動火災保険", "slug": "tokiomarine", "industry": "金融",
+      "recruitUrl": "https://www.saiyou.tokiomarine-nichido.co.jp/",
+      "summary": "プレミアム・ワークショップ（全国支店開催）が受付中。Marine College Winterの応募は締切済み。",
+      "events": [
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 茨城", "deadline": "2026-12-15T12:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/kanto/index.html" },
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 栃木", "deadline": "2026-12-21T12:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/kanto/index.html" },
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 群馬", "deadline": "2027-01-04T12:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/kanto/index.html" },
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 静岡", "deadline": "2027-01-06T12:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/tokai/index.html" },
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 北陸", "deadline": "2027-01-12T12:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/tokai/index.html" },
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 鹿児島", "deadline": "2027-01-12T12:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/kyushu/index.html" },
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 山梨・新潟・長野", "deadline": "2027-01-15T12:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/kanto/index.html" },
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 宮崎・沖縄", "deadline": "2027-01-15T12:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/kyushu/index.html" },
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 長崎", "deadline": "2027-01-18T12:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/kyushu/index.html" },
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 和歌山", "deadline": "2027-01-19T09:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/kansai/index.html" },
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 熊本", "deadline": "2027-01-21T12:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/kyushu/index.html" },
+        { "kind": "インターン", "title": "プレミアム・ワークショップ 大分", "deadline": "2027-01-29T12:00", "source": "https://www.saiyou.tokiomarine-nichido.co.jp/premiumworkshop/kyushu/index.html" }
+      ]
+    },
+    {
+      "rank": 21, "name": "三井住友信託銀行", "slug": "smtb", "industry": "金融",
+      "recruitUrl": "https://www.smtb.jp/recruit/new-graduate",
+      "summary": "28卒向けインターン・セミナーを掲載。マーケットプログラム等の締切はマイページで案内。",
+      "events": [
+        { "kind": "インターン", "title": "秋2Daysプログラム", "deadline": "2026-10-05T15:00", "note": "予定と記載", "source": "https://www.smtb.jp/recruit/new-graduate/internship" },
+        { "kind": "インターン", "title": "冬2Daysプログラム", "deadline": "2026-11-16T15:00", "note": "予定と記載", "source": "https://www.smtb.jp/recruit/new-graduate/internship" }
+      ]
+    },
+    {
+      "rank": 22, "name": "日立ソリューションズ", "slug": "hitachi-solutions", "industry": "IT",
+      "recruitUrl": "https://www.hitachi-solutions.co.jp/recruit/newgraduates/",
+      "summary": "28卒エントリー・マイページを公開中。日程は未公開。",
+      "events": []
+    },
+    {
+      "rank": 23, "name": "日鉄ソリューションズ", "slug": "nssol", "industry": "IT",
+      "recruitUrl": "https://www.nssol.nipponsteel.com/recruiting/job/requirement/",
+      "summary": "2028年3月卒業見込み向けの募集要項を公開。日程は未公開。",
+      "events": []
+    },
+    {
+      "rank": 24, "name": "ニュー・オータニ", "slug": "newotani", "industry": "ホテル",
+      "recruitUrl": "https://www.newotani.co.jp/group/recruit/fresh/new/",
+      "summary": "2028年度採用の選考方法・流れは就職情報サイトを通じて案内（公式サイトに日程なし）。",
+      "events": []
+    },
+    {
+      "rank": 25, "name": "日本航空（JAL）", "slug": "jal", "industry": "航空",
+      "recruitUrl": "https://www.job-jal.com/",
+      "summary": "業務企画職インターンの日程を公開中。対象は在籍状況で判断（学年不問）。",
+      "events": [
+        { "kind": "インターン", "title": "エアラインエンジニアプログラム（秋）", "deadline": "2026-09-22T23:59", "source": "https://www.job-jal.com/internship/internship01.html" },
+        { "kind": "インターン", "title": "業務企画職 総合体験（国内・冬）", "deadline": "2026-11-03T23:59", "source": "https://www.job-jal.com/internship/internship01.html" },
+        { "kind": "インターン", "title": "業務企画職 総合体験（海外編）エントリー", "deadline": "2026-12-11T23:59", "source": "https://www.job-jal.com/internship/internship01.html" },
+        { "kind": "インターン", "title": "業務企画職 総合体験（海外編）適性検査・AI面接", "deadline": "2026-12-15T23:59", "source": "https://www.job-jal.com/internship/internship01.html" }
+      ]
+    },
+    {
+      "rank": 26, "name": "集英社", "slug": "shueisha", "industry": "出版",
+      "recruitUrl": "https://www.shueisha.co.jp/recruitment/",
+      "summary": "2028年度定期採用の本エントリー受付中（2026/11/4開始）。",
+      "events": [
+        { "kind": "本選考", "title": "2028年度定期採用 入社志望書・課題アップロード", "deadline": "2027-02-08T11:00", "source": "https://www.shueisha.co.jp/recruitment/" }
+      ]
+    },
+    {
+      "rank": 27, "name": "読売新聞社", "slug": "yomiuri", "industry": "新聞",
+      "recruitUrl": "https://saiyou.yomiuri.co.jp/recruit/requirements",
+      "summary": "2028年4月入社の社員募集を開始（2026/12/1）。締切はWeb登録者にマイページで案内。",
+      "events": []
+    },
+    {
+      "rank": 28, "name": "野村證券", "slug": "nomura", "industry": "金融",
+      "recruitUrl": "https://www.nomura-recruit.jp/",
+      "summary": "冬ワークショップを部門別に受付中。",
+      "events": [
+        { "kind": "インターン", "title": "インベストメント・バンキング 冬3daysワークショップ", "deadline": "2026-12-04T23:59", "source": "https://axol.jp/zw/s/nomura_28/public/top" },
+        { "kind": "インターン", "title": "IT・デジタル アジャイル開発体験ワークショップ 冬2Days", "deadline": "2026-12-06T23:59", "source": "https://axol.jp/zw/s/nomura_28/public/top" },
+        { "kind": "インターン", "title": "IT・デジタル ビジネスプロセス企画ワークショップ 冬3Days", "deadline": "2026-12-06T23:59", "source": "https://axol.jp/zw/s/nomura_28/public/top" },
+        { "kind": "インターン", "title": "オペレーション 2daysワークショップ", "deadline": "2026-12-13T23:59", "source": "https://axol.jp/zw/s/nomura_28/public/top" },
+        { "kind": "インターン", "title": "アナリストコース 冬3daysワークショップ", "deadline": "2026-12-20T23:59", "source": "https://axol.jp/zw/s/nomura_28/public/top" },
+        { "kind": "インターン", "title": "グローバル・マーケッツ 冬3daysワークショップ", "deadline": "2026-12-25T12:00", "source": "https://axol.jp/zw/s/nomura_28/public/top" },
+        { "kind": "インターン", "title": "ウェルス・マネジメント 冬3daysワークショップ", "deadline": "2027-01-06T23:59", "source": "https://axol.jp/zw/s/nomura_28/public/top" }
+      ]
+    },
+    {
+      "rank": 29, "name": "豊田通商", "slug": "toyota-tsusho", "industry": "商社",
+      "recruitUrl": "https://www.toyota-tsusho-recruit.com/schedule/",
+      "summary": "WINTER INTERNSHIPの選考は終了。本選考は2027年3月から（日付は未公開）。",
+      "events": [
+        { "kind": "インターン", "title": "WINTER INTERNSHIP 一次", "deadline": "2026-10-07T23:59", "source": "https://www.toyota-tsusho-recruit.com/schedule/" },
+        { "kind": "インターン", "title": "WINTER INTERNSHIP 二次", "deadline": "2026-10-28T23:59", "source": "https://www.toyota-tsusho-recruit.com/schedule/" }
+      ]
+    },
+    {
+      "rank": 30, "name": "国分グループ", "slug": "kokubu", "industry": "食品卸",
+      "recruitUrl": "https://www.kokubu.co.jp/saiyo/events/",
+      "summary": "オンライン1day職種理解イベントを7〜9月・11〜12月・1月に実施。締切は順次公開。",
+      "events": []
+    }
+  ]
+}
