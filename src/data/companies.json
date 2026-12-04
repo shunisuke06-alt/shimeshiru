@@ -752,7 +752,7 @@
       "industry": "金融",
       "recruitUrl": "https://www.sumitomolife.co.jp/about/employ/saiyou/",
       "site": "sumitomolife.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式の新卒採用サイトに28卒の締切日時の記載は確認できませんでした。",
       "events": []
     },
     {
@@ -770,9 +770,9 @@
       "name": "太陽生命保険",
       "slug": "taiyolife",
       "industry": "金融",
-      "recruitUrl": "https://www.taiyo-seimei.co.jp/",
+      "recruitUrl": "https://www.taiyo-saiyo.jp/recruit/",
       "site": "taiyo-seimei.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "28卒向けインターンはマイナビ2028から受付しています。公式採用ページに締切日時の記載はありません。",
       "events": []
     },
     {
@@ -790,9 +790,9 @@
       "name": "阪和興業",
       "slug": "hanwa",
       "industry": "商社",
-      "recruitUrl": "https://www.hanwa.co.jp/",
+      "recruitUrl": "https://recruit.hanwa.co.jp/",
       "site": "hanwa.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式採用サイトに28卒向けの日程は掲載されていません。",
       "events": []
     },
     {
@@ -800,9 +800,9 @@
       "name": "講談社",
       "slug": "kodansha",
       "industry": "出版",
-      "recruitUrl": "https://www.kodansha.co.jp/",
+      "recruitUrl": "https://recruit.kodansha.co.jp/graduates/",
       "site": "kodansha.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年度定期採用サイトが公開され、11月9日にエントリーシートが公開されました。提出締切は採用マイページで案内されています。",
       "events": []
     },
     {
@@ -810,9 +810,9 @@
       "name": "ソニーミュージックグループ",
       "slug": "sonymusic",
       "industry": "エンタメ",
-      "recruitUrl": "https://www.sonymusic.co.jp/",
+      "recruitUrl": "https://www.sme.co.jp/recruit/",
       "site": "sonymusic.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式の新卒採用サイトは27卒向けで、28卒向けの日程はまだ公開されていません。",
       "events": []
     },
     {
@@ -820,9 +820,9 @@
       "name": "トヨタ自動車",
       "slug": "toyota",
       "industry": "メーカー",
-      "recruitUrl": "https://global.toyota/jp/",
+      "recruitUrl": "https://recruit.toyota/saiyo/",
       "site": "toyota.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年以降卒向けのエントリー窓口が公開されています。イベントの締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -830,19 +830,27 @@
       "name": "NTTドコモ",
       "slug": "docomo",
       "industry": "通信",
-      "recruitUrl": "https://www.docomo.ne.jp/",
+      "recruitUrl": "https://information.nttdocomo-fresh.jp/fresh/internship/",
       "site": "docomo.ne.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
-      "events": []
+      "summary": "バーチャルインターンシップのエントリーを受け付けています（締切日時の記載なし）。11月29日までに完了した28卒は、1〜2月の早期ジョブマッチング面談の案内対象です。",
+      "events": [
+        {
+          "kind": "インターン",
+          "title": "バーチャルインターン完了期限（早期ジョブマッチング面談の案内対象）",
+          "opens": null,
+          "deadline": "2026-11-29T23:59",
+          "source": "https://information.nttdocomo-fresh.jp/fresh/internship/virtual-internship/"
+        }
+      ]
     },
     {
       "rank": 46,
       "name": "みずほフィナンシャルグループ",
       "slug": "mizuho",
       "industry": "金融",
-      "recruitUrl": "https://www.mizuho-fg.co.jp/",
+      "recruitUrl": "https://www.mizuho-fg.co.jp/saiyou/group/",
       "site": "mizuho-fg.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "〈みずほ〉4社合同の新卒採用サイトで案内しています。公式ページに28卒の締切日時の記載はありません。",
       "events": []
     },
     {
@@ -850,9 +858,9 @@
       "name": "TOPPAN",
       "slug": "toppan",
       "industry": "印刷",
-      "recruitUrl": "https://www.holdings.toppan.com/ja/",
+      "recruitUrl": "https://www.holdings.toppan.com/ja/recruit/internship/",
       "site": "toppan.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "技術部門の1dayWorkshopを2026年5月以降随時募集しています（締切日の記載なし）。就業型インターン（技術部門・企画部門）は募集を終了しました。",
       "events": []
     },
     {
@@ -860,19 +868,34 @@
       "name": "バンダイナムコエンターテインメント",
       "slug": "bandainamcoent",
       "industry": "ゲーム",
-      "recruitUrl": "https://www.bandainamcoent.co.jp/",
+      "recruitUrl": "https://www.bandainamcoent.co.jp/job/grad/",
       "site": "bandainamcoent.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
-      "events": []
+      "summary": "28卒の本選考の応募を受け付けています。冬のオープン・カンパニー『お仕事ミライ研究所 -winter-』の応募は締め切られました。",
+      "events": [
+        {
+          "kind": "本選考",
+          "title": "エントリーシート＆自己紹介動画 提出",
+          "opens": null,
+          "deadline": "2027-02-19T23:59",
+          "source": "https://www.bandainamcoent.co.jp/job/grad/recruit/information/"
+        },
+        {
+          "kind": "本選考",
+          "title": "適性検査（SPI）受検",
+          "opens": null,
+          "deadline": "2027-02-23T23:59",
+          "source": "https://www.bandainamcoent.co.jp/job/grad/recruit/information/"
+        }
+      ]
     },
     {
       "rank": 49,
       "name": "パナソニック グループ",
       "slug": "panasonic",
       "industry": "メーカー",
-      "recruitUrl": "https://holdings.panasonic/jp/",
+      "recruitUrl": "https://recruit.jpn.panasonic.com/internship/",
       "site": "panasonic.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "夏季インターンシップ・ワークショップの応募受付は終了しています。",
       "events": []
     },
     {
@@ -880,9 +903,9 @@
       "name": "アサヒ飲料",
       "slug": "asahiinryo",
       "industry": "食品",
-      "recruitUrl": "https://www.asahiinryo.co.jp/",
+      "recruitUrl": "https://www.asahiinryo.co.jp/company/recruit/",
       "site": "asahiinryo.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年新卒向けの採用サイトが公開されています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -890,9 +913,9 @@
       "name": "カゴメ",
       "slug": "kagome",
       "industry": "食品",
-      "recruitUrl": "https://www.kagome.co.jp/",
+      "recruitUrl": "https://www.kagome.co.jp/company/recruit/",
       "site": "kagome.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年新卒向けマイページが公開され、インターンシップ等のイベントはマイページ内で案内されます。",
       "events": []
     },
     {
@@ -900,9 +923,9 @@
       "name": "JCOM",
       "slug": "jcom",
       "industry": "通信",
-      "recruitUrl": "https://www.jcom.co.jp/",
+      "recruitUrl": "https://internship-recruit.jcom.co.jp/",
       "site": "jcom.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "28卒向けオープン・カンパニーのエントリーを受け付けています（対面開催の追加あり）。締切日時の記載はありません。",
       "events": []
     },
     {
@@ -910,9 +933,9 @@
       "name": "アマゾンジャパン",
       "slug": "amazon",
       "industry": "IT",
-      "recruitUrl": "https://www.amazon.jobs/ja/",
+      "recruitUrl": "https://atoz.amazon/ja-jp/jobs/career-programs/university",
       "site": "amazon.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "新卒採用の職種を公式サイトで随時公開しています（公開中の募集は23件）。締切日時は職種ごとに異なり、一覧ページには記載がありません。",
       "events": []
     },
     {
@@ -920,9 +943,9 @@
       "name": "三菱UFJ銀行",
       "slug": "mufg",
       "industry": "金融",
-      "recruitUrl": "https://www.bk.mufg.jp/",
+      "recruitUrl": "https://www.saiyo.bk.mufg.jp/internship/",
       "site": "bk.mufg.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "現在、募集を受け付けているインターンシップはありません。",
       "events": []
     },
     {
@@ -930,9 +953,9 @@
       "name": "朝日生命保険",
       "slug": "asahilife",
       "industry": "金融",
-      "recruitUrl": "https://www.asahi-life.co.jp/",
+      "recruitUrl": "https://www.asahi-life.co.jp/saiyou/shinsotsu/",
       "site": "asahi-life.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式の新卒採用サイトに28卒の締切日時の記載はありません。",
       "events": []
     },
     {
@@ -940,9 +963,9 @@
       "name": "東日本旅客鉄道（JR東日本）",
       "slug": "jreast",
       "industry": "鉄道",
-      "recruitUrl": "https://www.jreast.co.jp/",
+      "recruitUrl": "https://recruit.jreast.co.jp/",
       "site": "jreast.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028新卒採用サイトが公開されています。インターンの締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -950,9 +973,9 @@
       "name": "住友林業",
       "slug": "sfc",
       "industry": "建設",
-      "recruitUrl": "https://sfc.jp/",
+      "recruitUrl": "https://sfc.jp/information/saiyou/employment/internship/",
       "site": "sfc.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "28卒インターンシップのエントリーを受け付けています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -960,9 +983,9 @@
       "name": "ロッテ",
       "slug": "lotte",
       "industry": "食品",
-      "recruitUrl": "https://www.lotte.co.jp/",
+      "recruitUrl": "https://www.lotte.co.jp/recruit/",
       "site": "lotte.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "28卒向け冬季インターンシップの応募が始まっています。締切日時は採用マイページで案内されます。",
       "events": []
     },
     {
@@ -970,9 +993,9 @@
       "name": "キヤノンマーケティングジャパン",
       "slug": "canonmj",
       "industry": "IT",
-      "recruitUrl": "https://canon.jp/corporate",
+      "recruitUrl": "https://teiki.saiyo.jp/canon-mj2028/",
       "site": "canon.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年卒向けの採用マイページが公開されています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -980,9 +1003,9 @@
       "name": "そごう・西武",
       "slug": "sogoseibu",
       "industry": "小売",
-      "recruitUrl": "https://www.sogo-seibu.co.jp/",
+      "recruitUrl": "https://www.sogo-seibu.co.jp/recruit/graduates/recruit/application.html",
       "site": "sogo-seibu.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式ページの応募期間は27卒向け（2026年2〜3月）の掲載で、28卒の応募期間はまだ公開されていません。",
       "events": []
     },
     {
@@ -990,9 +1013,9 @@
       "name": "ソニー生命保険",
       "slug": "sonylife",
       "industry": "金融",
-      "recruitUrl": "https://www.sonylife.co.jp/",
+      "recruitUrl": "https://www.sonylife.co.jp/company/new_recruit/",
       "site": "sonylife.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年卒向けマイページ登録の受付を開始しています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1000,9 +1023,9 @@
       "name": "ミリアルリゾートホテルズ",
       "slug": "milial",
       "industry": "ホテル",
-      "recruitUrl": "https://www.olc.co.jp/ja/",
+      "recruitUrl": "https://www.milialresorthotels.co.jp/recruit/",
       "site": "olc.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式の採用ページに28卒の締切日時の記載はありません。",
       "events": []
     },
     {
@@ -1010,9 +1033,9 @@
       "name": "コマツ（小松製作所）",
       "slug": "komatsu",
       "industry": "メーカー",
-      "recruitUrl": "https://www.komatsu.jp/ja",
+      "recruitUrl": "https://www.komatsu.jp/ja/recruit/newgrads/events-internship",
       "site": "komatsu.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "28卒向けのエントリー・マイページが公開されています。イベント・インターンの締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1020,9 +1043,9 @@
       "name": "東急エージェンシー",
       "slug": "tokyu-agc",
       "industry": "広告",
-      "recruitUrl": "https://www.tokyu-agc.co.jp/",
+      "recruitUrl": "https://recruit-tokyu-agc.co.jp/2028/recruit.html",
       "site": "tokyu-agc.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "本選考は第1期が2月上旬、第2期が4月上旬に応募開始予定です。詳しい日程はマイページで案内されます。",
       "events": []
     },
     {
@@ -1030,9 +1053,9 @@
       "name": "三井住友海上火災保険",
       "slug": "ms-ins",
       "industry": "金融",
-      "recruitUrl": "https://www.ms-ins.com/",
+      "recruitUrl": "https://internship.msig-saiyou.com/index.html",
       "site": "ms-ins.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "三井住友海上あいおい損保として、28卒向けインターンシップ・ワークショップの情報を公開しています。締切日時は公式ページから読み取れませんでした。",
       "events": []
     },
     {
@@ -1040,29 +1063,59 @@
       "name": "JSOL",
       "slug": "jsol",
       "industry": "IT",
-      "recruitUrl": "https://www.jsol.co.jp/",
+      "recruitUrl": "https://www.jsol-recruit.com/internship/index.html",
       "site": "jsol.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
-      "events": []
+      "summary": "夏季インターンの応募は締め切られています。冬季1dayインターンは回ごとに締切があります。",
+      "events": [
+        {
+          "kind": "インターン",
+          "title": "冬季1dayインターンシップ 第1回",
+          "opens": null,
+          "deadline": "2026-11-04T23:59",
+          "source": "https://www.jsol-recruit.com/internship/index.html"
+        },
+        {
+          "kind": "インターン",
+          "title": "SI冬季1dayインターンシップ 第1期",
+          "opens": null,
+          "deadline": "2026-10-19T23:59",
+          "source": "https://www.jsol-recruit.com/internship/index.html"
+        }
+      ]
     },
     {
       "rank": 67,
       "name": "アクセンチュア",
       "slug": "accenture",
       "industry": "コンサル",
-      "recruitUrl": "https://www.accenture.com/jp-ja",
+      "recruitUrl": "https://www.accenture.com/jp-ja/careers/life-at-accenture/internships-students",
       "site": "accenture.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
-      "events": []
+      "summary": "2026年度のインターンシッププログラムの応募受付は終了しています。28卒向け採用情報はプレエントリーで案内されます。",
+      "events": [
+        {
+          "kind": "インターン",
+          "title": "インターンシッププログラム エントリーシート提出",
+          "opens": null,
+          "deadline": "2026-06-05T10:00",
+          "source": "https://www.accenture.com/jp-ja/careers/life-at-accenture/internships-students"
+        },
+        {
+          "kind": "インターン",
+          "title": "インターンシッププログラム 適性検査受験",
+          "opens": null,
+          "deadline": "2026-06-11T23:59",
+          "source": "https://www.accenture.com/jp-ja/careers/life-at-accenture/internships-students"
+        }
+      ]
     },
     {
       "rank": 68,
       "name": "富国生命保険",
       "slug": "fukoku",
       "industry": "金融",
-      "recruitUrl": "https://www.fukoku-life.co.jp/",
+      "recruitUrl": "https://www.fukoku-life.co.jp/saiyo/internship/",
       "site": "fukoku-life.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "インターンシップの開催日程と応募締切は、公式ページのエントリー窓口から案内されています。",
       "events": []
     },
     {
@@ -1070,9 +1123,9 @@
       "name": "オリエンタルランド",
       "slug": "olc",
       "industry": "レジャー",
-      "recruitUrl": "https://www.olc.co.jp/ja/",
+      "recruitUrl": "https://www.recruit.olc.co.jp/",
       "site": "olc.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "採用スケジュールや応募方法は、新卒採用サイト・マイページで案内されます。公式ページに28卒の締切日時の記載はありません。",
       "events": []
     },
     {
@@ -1080,9 +1133,9 @@
       "name": "大広",
       "slug": "daiko",
       "industry": "広告",
-      "recruitUrl": "https://www.daiko.co.jp/",
+      "recruitUrl": "https://www.daiko.co.jp/ja/recruit/freshers/",
       "site": "daiko.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年卒向けの新卒採用サイトが公開されています。締切日時は公式ページから読み取れませんでした。",
       "events": []
     },
     {
@@ -1090,9 +1143,9 @@
       "name": "グーグル",
       "slug": "google",
       "industry": "IT",
-      "recruitUrl": "https://careers.google.com/",
+      "recruitUrl": "https://www.google.com/about/careers/applications/students/",
       "site": "google.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "学生向けの募集は公式キャリアサイトで随時公開されます。日本の28卒向け締切日時の記載はありません。",
       "events": []
     },
     {
@@ -1100,9 +1153,9 @@
       "name": "パレスホテル",
       "slug": "palacehotel",
       "industry": "ホテル",
-      "recruitUrl": "https://www.palacehoteltokyo.com/",
+      "recruitUrl": "https://recruit.palacehotel.co.jp/",
       "site": "palacehoteltokyo.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式の採用サイトで募集要項とエントリーを案内しています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1110,9 +1163,9 @@
       "name": "パーソルビジネスプロセスデザイン",
       "slug": "persol-bd",
       "industry": "人材",
-      "recruitUrl": "https://www.persol-bd.co.jp/",
+      "recruitUrl": "https://www.persol-bd.co.jp/newgraduate/",
       "site": "persol-bd.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "新卒採用サイトでエントリーを受け付けています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1120,19 +1173,69 @@
       "name": "東海旅客鉄道（JR東海）",
       "slug": "jrcentral",
       "industry": "鉄道",
-      "recruitUrl": "https://jr-central.co.jp/",
+      "recruitUrl": "https://saiyo.jr-central.co.jp/internship/",
       "site": "jr-central.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
-      "events": []
+      "summary": "28卒向けに系統別の冬のWorkshop・見学会を募集しています。締切はプログラムごとに異なります。",
+      "events": [
+        {
+          "kind": "インターン",
+          "title": "事務系統 Winter Workshop（1/15〜16・東京）",
+          "opens": null,
+          "deadline": "2026-12-17T23:59",
+          "source": "https://saiyo.jr-central.co.jp/internship/"
+        },
+        {
+          "kind": "インターン",
+          "title": "電気・システム系統 Winter Workshop（1/9・静岡）",
+          "opens": null,
+          "deadline": "2026-12-09T23:59",
+          "source": "https://saiyo.jr-central.co.jp/internship/"
+        },
+        {
+          "kind": "インターン",
+          "title": "車両・機械系統 冬のプログラム（1/8〜9、1/15〜16）",
+          "opens": null,
+          "deadline": "2026-12-13T23:59",
+          "source": "https://saiyo.jr-central.co.jp/internship/"
+        },
+        {
+          "kind": "イベント",
+          "title": "運輸系統 業務体感ワークイベント（12/23・WEB）",
+          "opens": null,
+          "deadline": "2026-12-06T23:59",
+          "source": "https://saiyo.jr-central.co.jp/internship/"
+        },
+        {
+          "kind": "イベント",
+          "title": "車両・機械系統 現場見学会〜高専本科生向け〜＠浜松工場（12/25）",
+          "opens": null,
+          "deadline": "2026-12-23T23:59",
+          "source": "https://saiyo.jr-central.co.jp/internship/"
+        },
+        {
+          "kind": "インターン",
+          "title": "車両・機械系統 ＜2Days＞冬Workshop〜技術開発抜粋編〜（12/11〜12・名古屋）",
+          "opens": null,
+          "deadline": "2026-11-10T23:59",
+          "source": "https://saiyo.jr-central.co.jp/internship/"
+        },
+        {
+          "kind": "インターン",
+          "title": "電気・システム系統 Winter Workshop（12/12・静岡）",
+          "opens": null,
+          "deadline": "2026-11-23T23:59",
+          "source": "https://saiyo.jr-central.co.jp/internship/"
+        }
+      ]
     },
     {
       "rank": 75,
       "name": "日本郵船",
       "slug": "nyk",
       "industry": "海運",
-      "recruitUrl": "https://www.nyk.com/",
+      "recruitUrl": "https://www.nyk.com/recruit/newgraduate/",
       "site": "nyk.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028卒向けのマイページが公開されています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1140,9 +1243,9 @@
       "name": "商工組合中央金庫",
       "slug": "shokochukin",
       "industry": "金融",
-      "recruitUrl": "https://www.shokochukin.co.jp/",
+      "recruitUrl": "https://shochu-saiyo.com/internship/",
       "site": "shokochukin.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年以降卒業見込みの方を対象にインターンを実施しています。詳細と締切はマイページで案内されます。",
       "events": []
     },
     {
@@ -1150,9 +1253,9 @@
       "name": "アサヒビール",
       "slug": "asahibeer",
       "industry": "食品",
-      "recruitUrl": "https://www.asahibeer.co.jp/",
+      "recruitUrl": "https://www.asahibeer.co.jp/saiyo/",
       "site": "asahibeer.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式の新卒採用ページに28卒の締切日時の記載はありません。",
       "events": []
     },
     {
@@ -1160,19 +1263,34 @@
       "name": "サントリーホールディングス",
       "slug": "suntory",
       "industry": "食品",
-      "recruitUrl": "https://www.suntory.co.jp/",
+      "recruitUrl": "https://www.suntory.co.jp/recruit/fresh/",
       "site": "suntory.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
-      "events": []
+      "summary": "2028年新卒の募集要項が公開されています。ビジネス部門のオープン選考は第2クールの受付中で、部門によって日程が異なります。",
+      "events": [
+        {
+          "kind": "本選考",
+          "title": "ビジネス部門 オープン選考 第2クール エントリーシート",
+          "opens": "2026-12-03T00:00",
+          "deadline": "2027-03-08T12:00",
+          "source": "https://www.suntory.co.jp/recruit/fresh/"
+        },
+        {
+          "kind": "本選考",
+          "title": "ビジネス部門 オープン選考 第1クール エントリーシート",
+          "opens": "2026-10-19T00:00",
+          "deadline": "2026-11-26T12:00",
+          "source": "https://www.suntory.co.jp/recruit/fresh/"
+        }
+      ]
     },
     {
       "rank": 79,
       "name": "パーソルクロステクノロジー",
       "slug": "persol-xtech",
       "industry": "IT",
-      "recruitUrl": "https://www.persol-xtech.co.jp/",
+      "recruitUrl": "https://persol-xtech.co.jp/recruit/newgraduate/recruit/entry/",
       "site": "persol-xtech.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年卒向けのエントリーを受け付けています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1180,19 +1298,27 @@
       "name": "全国共済農業協同組合連合会（JA共済連）",
       "slug": "ja-kyosai",
       "industry": "金融",
-      "recruitUrl": "https://www.ja-kyosai.or.jp/",
+      "recruitUrl": "https://ja-kyosai-recruit.jp/seminar/internship/",
       "site": "ja-kyosai.or.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
-      "events": []
+      "summary": "9月実施のインターンシップのエントリーシートは3次締切（8月16日）まで受け付けていました。以降の日程は採用マイページで案内されます。",
+      "events": [
+        {
+          "kind": "インターン",
+          "title": "9月実施インターンシップ エントリーシート 3次締切",
+          "opens": null,
+          "deadline": "2026-08-16T23:59",
+          "source": "https://ja-kyosai-recruit.jp/seminar/internship/"
+        }
+      ]
     },
     {
       "rank": 81,
       "name": "タカラトミーグループ",
       "slug": "takaratomy",
       "industry": "玩具",
-      "recruitUrl": "https://www.takaratomy.co.jp/",
+      "recruitUrl": "https://www.takaratomy.co.jp/company/recruit/",
       "site": "takaratomy.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年卒向けの採用マイページが公開されています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1200,9 +1326,9 @@
       "name": "ニッスイ",
       "slug": "nissui",
       "industry": "食品",
-      "recruitUrl": "https://www.nissui.co.jp/",
+      "recruitUrl": "https://www.nissui.co.jp/recruit/index.html",
       "site": "nissui.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年卒向けのエントリー・マイページが公開されています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1210,9 +1336,9 @@
       "name": "日本M&Aセンター",
       "slug": "nihon-ma",
       "industry": "金融",
-      "recruitUrl": "https://www.nihon-ma.co.jp/",
+      "recruitUrl": "https://recruit.nihon-ma.co.jp/recruitment/new-graduates/",
       "site": "nihon-ma.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年度新卒の募集要項が公開され、エントリーを受け付けています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1220,9 +1346,9 @@
       "name": "オムロン",
       "slug": "omron",
       "industry": "メーカー",
-      "recruitUrl": "https://www.omron.com/jp/ja/",
+      "recruitUrl": "https://www.omron.com/jp/ja/recruit/newgrad/",
       "site": "omron.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "28卒のエントリー・マイページが公開されています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1230,9 +1356,9 @@
       "name": "大同生命保険",
       "slug": "daidolife",
       "industry": "金融",
-      "recruitUrl": "https://www.daido-life.co.jp/",
+      "recruitUrl": "https://www.daido-life-recruit.jp/internship/",
       "site": "daido-life.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "28卒向けインターンは資産運用部門・システムエンジニアなどが予約受付中、アクチュアリーは受付終了です。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1240,9 +1366,9 @@
       "name": "鹿島建設",
       "slug": "kajima",
       "industry": "建設",
-      "recruitUrl": "https://www.kajima.co.jp/",
+      "recruitUrl": "https://www.kajima.co.jp/prof/recruit/new/internship/index.html",
       "site": "kajima.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年卒向けのインターンシップ情報とエントリーが公開されています。締切日時は職種ごとのページで案内されます。",
       "events": []
     },
     {
@@ -1250,9 +1376,9 @@
       "name": "ANA X",
       "slug": "ana-x",
       "industry": "IT",
-      "recruitUrl": "https://www.ana-x.co.jp/",
+      "recruitUrl": "https://www.ana-x.co.jp/employment/",
       "site": "ana-x.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "新卒向けの12月開催WEBオープンカンパニーの受付が始まっています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1260,9 +1386,9 @@
       "name": "東海東京フィナンシャル・ホールディングス",
       "slug": "tokaitokyo",
       "industry": "金融",
-      "recruitUrl": "https://www.tokaitokyo-fh.jp/",
+      "recruitUrl": "https://www.tokaitokyo-fh.jp/recruit/saiyo/index.html",
       "site": "tokaitokyo-fh.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式の採用サイトに28卒の締切日時の記載はありません。",
       "events": []
     },
     {
@@ -1270,9 +1396,9 @@
       "name": "東宝",
       "slug": "toho",
       "industry": "エンタメ",
-      "recruitUrl": "https://www.toho.co.jp/",
+      "recruitUrl": "https://www.saiyo-info.net/toho/",
       "site": "toho.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028卒の採用情報が公開され、エントリーを受け付けています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1280,9 +1406,9 @@
       "name": "コカ・コーラ ボトラーズジャパン",
       "slug": "ccbji",
       "industry": "食品",
-      "recruitUrl": "https://www.ccbji.co.jp/",
+      "recruitUrl": "https://www.ccbji.co.jp/recruit/newgraduates/",
       "site": "ccbji.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "新卒採用サイトで応募を受け付けています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1290,9 +1416,9 @@
       "name": "MS&ADシステムズ",
       "slug": "msad-systems",
       "industry": "IT",
-      "recruitUrl": "https://www.msad-systems.co.jp/",
-      "site": "msad-systems.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "recruitUrl": "https://www.ms-ad-systems-recruit.com/",
+      "site": "ms-ad-systems.com",
+      "summary": "公式の新卒採用サイトに28卒の締切日時の記載は確認できませんでした。",
       "events": []
     },
     {
@@ -1300,9 +1426,9 @@
       "name": "ジェイアール東日本企画",
       "slug": "jeki",
       "industry": "広告",
-      "recruitUrl": "https://www.jeki.co.jp/",
+      "recruitUrl": "https://www3.jeki.co.jp/recruit/graduate2028/",
       "site": "jeki.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年卒向け採用サイトが公開され、OB/OG訪問を受け付けています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1310,9 +1436,9 @@
       "name": "NTTファシリティーズ",
       "slug": "ntt-f",
       "industry": "建設",
-      "recruitUrl": "https://www.ntt-f.co.jp/",
+      "recruitUrl": "https://www.ntt-f.co.jp/recruit/newgr/",
       "site": "ntt-f.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年度新卒採用のマイページ登録が始まり、イベントはマイページで案内されます。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1320,9 +1446,9 @@
       "name": "大樹生命保険",
       "slug": "taiju",
       "industry": "金融",
-      "recruitUrl": "https://www.taiju-life.co.jp/",
+      "recruitUrl": "https://www.taiju-life.co.jp/recruitment/",
       "site": "taiju-life.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式の新卒採用サイトは27卒向けの案内のみで、28卒の日程はまだ公開されていません。",
       "events": []
     },
     {
@@ -1330,9 +1456,9 @@
       "name": "マネジメントソリューションズ（MSOL）",
       "slug": "msol",
       "industry": "コンサル",
-      "recruitUrl": "https://www.msols.com/",
+      "recruitUrl": "https://recruit.msols.com/new-graduate/",
       "site": "msols.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年度の募集要項が公開されています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1340,9 +1466,9 @@
       "name": "日立ハイテク",
       "slug": "hitachi-hightech",
       "industry": "メーカー",
-      "recruitUrl": "https://www.hitachi-hightech.com/jp/ja/",
+      "recruitUrl": "https://www.hitachi-hightech.com/jp/ja/career/hms/new-graduate/",
       "site": "hitachi-hightech.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式の採用サイトに28卒の締切日時の記載はありません。",
       "events": []
     },
     {
@@ -1350,9 +1476,9 @@
       "name": "NECネッツエスアイ",
       "slug": "nesic",
       "industry": "IT",
-      "recruitUrl": "https://www.nesic.co.jp/",
+      "recruitUrl": "https://www.nesic.co.jp/recruit/new.html",
       "site": "nesic.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028卒向けインターンシップの募集を2026年6月1日から行っています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1360,9 +1486,9 @@
       "name": "タキヒヨー",
       "slug": "takihyo",
       "industry": "商社",
-      "recruitUrl": "https://www.takihyo.co.jp/",
+      "recruitUrl": "https://www.takihyo.co.jp/recruit/",
       "site": "takihyo.co.jp",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "公式の採用ページに28卒の締切日時の記載はありません。",
       "events": []
     },
     {
@@ -1370,9 +1496,9 @@
       "name": "TDK",
       "slug": "tdk",
       "industry": "メーカー",
-      "recruitUrl": "https://www.tdk.com/ja/",
+      "recruitUrl": "https://www.tdk.com/ja/careers/graduates/index.html",
       "site": "tdk.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "新卒採用のエントリー・マイページが公開されています。締切日時は公式ページに記載がありません。",
       "events": []
     },
     {
@@ -1380,9 +1506,9 @@
       "name": "花王",
       "slug": "kao",
       "industry": "メーカー",
-      "recruitUrl": "https://www.kao.com/jp/",
+      "recruitUrl": "https://www.kao-recruit.jp/fresh/",
       "site": "kao.com",
-      "summary": "公式採用ページで28卒の日程を確認中です。",
+      "summary": "2028年新卒採用のエントリー・マイページが公開されています。デジタル戦略部門インターンシップの応募受付は終了しました。",
       "events": []
     }
   ]
