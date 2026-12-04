@@ -109,3 +109,6 @@ export function timeOf(s: string) {
   const t = jst(s);
   return t.hh === 12 && t.mm === 0 ? '正午' : `${t.hh}:${String(t.mm).padStart(2, '0')}`;
 }
+
+// 締切をまだ確認できていない企業（採用ページのURLも企業の公式サイトを仮置き）
+export const isPending = (c: Company) => !!c.summary && c.summary.startsWith('公式採用ページで28卒の日程を確認中');

@@ -3,7 +3,7 @@ import { Link } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { HeroArt } from '../../components/art';
 import { BookingCard, Brand, Countdown, Empty, EventRow, FilterBar, H, RankingCard, Screen, Section, T, usePass } from '../../components/ui';
-import { allEvents, dayDiff, dayKey, fmt, grouped, jstToday, meta, todayLabel, WEEKDAY, type Ev } from '../../lib/data';
+import { allEvents, companies, dayDiff, dayKey, fmt, grouped, jstToday, meta, todayLabel, WEEKDAY, type Ev } from '../../lib/data';
 import { usePrefs } from '../../lib/prefs';
 import { C, industryOf, useLayout } from '../../lib/theme';
 
@@ -100,7 +100,7 @@ export default function DeadlinesScreen() {
         <View style={{ flex: L.side ? 1 : undefined, minWidth: 0 }}>
           <T style={s.kicker}>{todayLabel()}更新｜{meta.gradYear % 100}卒向け</T>
           <H style={[s.title, !L.side && { fontSize: 24, lineHeight: 34 }]}>人気企業の締切を、{'\n'}もう見逃さない。</H>
-          <T style={s.lead}>就職人気ランキング上位30社の公式採用ページから、インターン・本選考・イベントの締切を集めています。</T>
+          <T style={s.lead}>就職人気ランキング上位{companies.length}社の公式採用ページから、インターン・本選考・イベントの締切を集めています。</T>
         </View>
         <View style={[s.art, !L.side && { width: '100%', marginTop: 4 }]}><HeroArt width={L.side ? 260 : 190} /></View>
       </View>

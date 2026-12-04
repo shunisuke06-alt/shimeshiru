@@ -3,7 +3,7 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { Badge, Chip, Empty, FollowButton, PageHead, Screen, T } from '../../components/ui';
-import { companies, companyStatus, fmt, industries, statusOf } from '../../lib/data';
+import { companies, companyStatus, fmt, industries, isPending, statusOf } from '../../lib/data';
 import { usePrefs } from '../../lib/prefs';
 import { C, FONT, useLayout } from '../../lib/theme';
 
@@ -42,7 +42,7 @@ export default function CompaniesScreen() {
                     <Ionicons name="chevron-forward" size={18} color={C.faint} />
                   </View>
                   <View style={s.status}>
-                    {stt === 'none' ? <T style={s.none}>日程は未公開</T> : <Badge status={stt} />}
+                    {stt === 'none' ? <T style={s.none}>{isPending(c) ? '日程を確認中' : '日程は未公開'}</T> : <Badge status={stt} />}
                     {next ? <T style={s.next} numberOfLines={1}>次の締切 {fmt(next.deadline)}</T> : null}
                   </View>
                   </View>

@@ -60,5 +60,15 @@ export const INDUSTRY: Record<string, { color: string; icon: string }> = {
   出版: { color: '#c34877', icon: 'book' },
   新聞: { color: '#546e7a', icon: 'newspaper' },
   食品卸: { color: '#6fa232', icon: 'cart' },
+  通信: { color: '#2b8ccf', icon: 'cellular' },
+  鉄道: { color: '#3f9c5a', icon: 'train' },
+  エンタメ: { color: '#b452c8', icon: 'musical-notes' },
+  建設: { color: '#8f7a3a', icon: 'hammer' },
+  小売: { color: '#d65f6e', icon: 'bag-handle' },
+  コンサル: { color: '#4c6fd6', icon: 'bulb' },
+  海運: { color: '#2f6fa6', icon: 'boat' },
+  人材: { color: '#e08a3a', icon: 'people' },
+  レジャー: { color: '#e05a9a', icon: 'happy' },
+  玩具: { color: '#e0a21a', icon: 'cube' },
 };
 export const industryOf = (name: string) => INDUSTRY[name] ?? { color: '#7a7f87', icon: 'business' };

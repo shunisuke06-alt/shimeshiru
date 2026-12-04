@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Badge, BookingCard, Empty, FollowButton, Screen, Section, T } from '../../components/ui';
-import { bySlug, dayDiff, fmt, statusOf } from '../../lib/data';
+import { bySlug, dayDiff, fmt, isPending, statusOf } from '../../lib/data';
 import { C } from '../../lib/theme';
 
 export default function CompanyScreen() {
@@ -25,7 +25,7 @@ export default function CompanyScreen() {
         <FollowButton slug={c.slug} />
         <Pressable onPress={() => Linking.openURL(c.recruitUrl)} style={s.out} accessibilityRole="link">
           <Ionicons name="open-outline" size={15} color={C.ink} />
-          <T style={s.outT}>公式採用ページ</T>
+          <T style={s.outT}>{isPending(c) ? '公式サイト' : '公式採用ページ'}</T>
         </Pressable>
       </View>
 
