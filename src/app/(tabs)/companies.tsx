@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
-import { Badge, Chip, Empty, FollowButton, PageHead, Screen, T } from '../../components/ui';
+import { Badge, Chip, Empty, FollowButton, Logo, PageHead, Screen, T } from '../../components/ui';
 import { companies, companyStatus, fmt, industries, statusOf } from '../../lib/data';
 import { usePrefs } from '../../lib/prefs';
 import { C, FONT, useLayout } from '../../lib/theme';
@@ -34,10 +34,10 @@ export default function CompaniesScreen() {
                 <Pressable>
                   <View style={{ gap: 8 }}>
                   <View style={s.top}>
-                    <View style={s.rank}><T style={s.rankT}>{c.rank}</T></View>
+                    <Logo c={c} size={44} />
                     <View style={{ flex: 1 }}>
                       <T style={s.name} numberOfLines={1}>{c.name}</T>
-                      <T style={s.ind}>{c.industry}</T>
+                      <T style={s.ind}>{c.industry}・人気{c.rank}位</T>
                     </View>
                     <Ionicons name="chevron-forward" size={18} color={C.faint} />
                   </View>
@@ -58,18 +58,18 @@ export default function CompaniesScreen() {
 }
 
 const s = StyleSheet.create({
-  search: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 14, paddingHorizontal: 14, height: 46 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: C.wash, borderRadius: 999, paddingHorizontal: 14, height: 46 },
   input: { flex: 1, fontSize: 16, color: C.ink, fontFamily: FONT, outlineStyle: 'none' as any, height: '100%' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 12 },
-  n: { fontSize: 13, color: C.faint, fontWeight: '800', marginTop: 18, marginBottom: 10 },
+  n: { fontSize: 13, color: C.faint, marginTop: 18, marginBottom: 10 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between' },
-  card: { backgroundColor: C.card, borderRadius: 16, padding: 16, borderWidth: 1, borderColor: C.line },
+  card: { backgroundColor: C.card, borderRadius: 10, padding: 16, borderWidth: 1, borderColor: C.line },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   rank: { width: 34, height: 34, borderRadius: 10, backgroundColor: C.wash, alignItems: 'center', justifyContent: 'center' },
-  rankT: { fontSize: 14, fontWeight: '900', color: C.sub },
-  name: { fontSize: 16, fontWeight: '800' },
+  rankT: { fontSize: 14, fontWeight: '700', color: C.sub },
+  name: { fontSize: 16, fontWeight: '600' },
   ind: { fontSize: 12.5, color: C.sub, marginTop: 1 },
   status: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  none: { fontSize: 12.5, color: C.faint, fontWeight: '700' },
+  none: { fontSize: 12.5, color: C.faint },
   next: { fontSize: 13, color: C.sub, flexShrink: 1 },
 });

@@ -27,7 +27,7 @@ export default function MyPage() {
         <View style={{ marginTop: 20 }}>
           <Empty icon="star-outline">
             まだフォローしていません。{'\n'}
-            <Link href="/companies" style={{ color: C.ai, fontWeight: '800' }}>企業一覧</Link>で「フォロー」を押すと、ここにまとまります。
+            <Link href="/companies" style={{ color: C.ai, fontWeight: '600' }}>企業一覧</Link>で「フォロー」を押すと、ここにまとまります。
           </Empty>
         </View>
       ) : (
@@ -52,9 +52,9 @@ export default function MyPage() {
 }
 
 const s = StyleSheet.create({
-  notice: { flexDirection: 'row', gap: 12, backgroundColor: C.aiSoft, borderRadius: 16, padding: 16 },
-  nh: { fontSize: 14.5, fontWeight: '800', color: C.ai },
+  notice: { flexDirection: 'row', gap: 12, backgroundColor: C.aiSoft, borderRadius: 10, padding: 16 },
+  nh: { fontSize: 14.5, fontWeight: '600', color: C.ai },
   nb: { fontSize: 13.5, lineHeight: 20, color: C.sub, marginTop: 4 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  pill: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, fontSize: 14, fontWeight: '700', color: C.ink },
+  pill: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, fontSize: 14, color: C.ink },
 });

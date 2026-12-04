@@ -77,7 +77,7 @@ export default function CalendarScreen() {
                     </T>
                   ) : (
                     <View style={s.dots}>
-                      {evs.slice(0, 3).map((e, j) => <View key={j} style={[s.dotS, { backgroundColor: on ? '#fff' : isFollowed(e.company.slug) ? C.shu : e.status === 'closed' ? C.faint : C.ink }]} />)}
+                      {evs.slice(0, 3).map((e, j) => <View key={j} style={[s.dotS, { backgroundColor: on ? '#fff' : isFollowed(e.company.slug) ? C.shu : e.status === 'closed' ? C.faint : C.ai }]} />)}
                     </View>
                   )
                 ) : null}
@@ -92,20 +92,20 @@ export default function CalendarScreen() {
 }
 
 const s = StyleSheet.create({
-  box: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 18, padding: 12, marginTop: 14 },
+  box: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 12, marginTop: 14 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4, paddingBottom: 10 },
-  month: { fontSize: 20, fontWeight: '900' },
+  month: { fontSize: 18, fontWeight: '700' },
   count: { fontSize: 13, fontWeight: '700', color: C.sub },
   todayBtn: { height: 34, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: C.line, justifyContent: 'center' },
-  todayT: { fontSize: 13, fontWeight: '800' },
+  todayT: { fontSize: 13, fontWeight: '600' },
   nav: { width: 34, height: 34, borderRadius: 10, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  wd: { width: '14.2857%', textAlign: 'center', fontSize: 12, color: C.sub, fontWeight: '800', paddingVertical: 6 },
+  wd: { width: '14.2857%', textAlign: 'center', fontSize: 12, color: C.sub, paddingVertical: 6 },
   cell: { width: '14.2857%', alignItems: 'center', paddingTop: 6, borderRadius: 12, gap: 4 },
-  cellOn: { backgroundColor: C.ink },
+  cellOn: { backgroundColor: C.ai },
   num: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  d: { fontSize: 14.5, fontWeight: '800' },
+  d: { fontSize: 14, fontWeight: '400' },
   dots: { flexDirection: 'row', gap: 3 },
   dotS: { width: 6, height: 6, borderRadius: 3 },
-  cname: { fontSize: 11, fontWeight: '800', color: C.ai, backgroundColor: C.aiSoft, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, maxWidth: '94%', overflow: 'hidden' },
+  cname: { fontSize: 11, fontWeight: '400', color: C.ai, backgroundColor: C.aiSoft, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, maxWidth: '94%', overflow: 'hidden' },
 });

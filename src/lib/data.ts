@@ -14,6 +14,7 @@ export type Company = {
   slug: string;
   industry: string;
   recruitUrl: string;
+  site: string; // ロゴ表示用の企業ドメイン
   summary?: string;
   events: RawEvent[];
 };

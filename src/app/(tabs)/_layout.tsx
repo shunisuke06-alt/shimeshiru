@@ -7,7 +7,7 @@ import { usePrefs } from '../../lib/prefs';
 import { C, useLayout } from '../../lib/theme';
 
 const ITEMS: Record<string, { label: string; icon: IconName; on: IconName; href: string }> = {
-  index: { href: '/', label: '締切', icon: 'flame-outline', on: 'flame' },
+  index: { href: '/', label: '締切', icon: 'time-outline', on: 'time' },
   calendar: { href: '/calendar', label: 'カレンダー', icon: 'calendar-outline', on: 'calendar' },
   companies: { href: '/companies', label: '企業', icon: 'business-outline', on: 'business' },
   mypage: { href: '/mypage', label: 'フォロー', icon: 'star-outline', on: 'star' },
@@ -31,8 +31,8 @@ function NavBar({ state }: any) {
         <View style={{ paddingHorizontal: 10, marginBottom: 28 }}><Brand /></View>
         {items.map(({ key, it, on, go, badge }: any) => (
           <Pressable key={key} onPress={go} accessibilityRole="tab" accessibilityState={{ selected: on }} style={({ hovered }: any) => [s.sItem, on && s.sOn, hovered && !on && { backgroundColor: C.wash }]}>
-            <Ionicons name={on ? it.on : it.icon} size={19} color={on ? C.shu : C.sub} />
-            <T style={[s.sT, on && { color: C.ink }]}>{it.label}</T>
+            <Ionicons name={on ? it.on : it.icon} size={19} color={on ? C.ai : C.sub} />
+            <T style={[s.sT, on && { color: C.ai, fontWeight: '600' }]}>{it.label}</T>
             {badge ? <T style={s.badge}>{badge}</T> : null}
           </Pressable>
         ))}
@@ -45,10 +45,10 @@ function NavBar({ state }: any) {
       {items.map(({ key, it, on, go, badge }: any) => (
         <Pressable key={key} onPress={go} accessibilityRole="tab" accessibilityState={{ selected: on }} style={s.bItem}>
           <View>
-            <Ionicons name={on ? it.on : it.icon} size={22} color={on ? C.shu : C.faint} />
+            <Ionicons name={on ? it.on : it.icon} size={22} color={on ? C.ai : C.faint} />
             {badge ? <View style={s.bDot} /> : null}
           </View>
-          <T style={[s.bT, on && { color: C.ink }]}>{it.label}</T>
+          <T style={[s.bT, on && { color: C.ai }]}>{it.label}</T>
         </Pressable>
       ))}
     </View>
@@ -71,14 +71,14 @@ export default function TabsLayout() {
 }
 
 const s = StyleSheet.create({
-  side: { width: 232, paddingTop: 32, paddingHorizontal: 16, backgroundColor: C.paper, borderRightWidth: 1, borderRightColor: C.line, gap: 4 },
-  sItem: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 46, paddingHorizontal: 12, borderRadius: 12 },
-  sOn: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
-  sT: { fontSize: 15, fontWeight: '800', color: C.sub },
-  badge: { marginLeft: 'auto', fontSize: 12, fontWeight: '900', color: '#fff', backgroundColor: C.shu, borderRadius: 999, paddingHorizontal: 7, paddingVertical: 1, overflow: 'hidden' },
+  side: { width: 228, paddingTop: 28, paddingHorizontal: 14, backgroundColor: C.card, borderRightWidth: 1, borderRightColor: C.line, gap: 2 },
+  sItem: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 44, paddingHorizontal: 12, borderRadius: 8 },
+  sOn: { backgroundColor: C.aiSoft },
+  sT: { fontSize: 14.5, fontWeight: '400', color: C.sub },
+  badge: { marginLeft: 'auto', fontSize: 12, fontWeight: '700', color: '#fff', backgroundColor: C.shu, borderRadius: 999, paddingHorizontal: 7, paddingVertical: 1, overflow: 'hidden' },
   note: { marginTop: 'auto', marginBottom: 24, fontSize: 11.5, lineHeight: 18, color: C.faint, paddingHorizontal: 10 },
   bottom: { flexDirection: 'row', backgroundColor: 'rgba(255,255,255,0.97)', borderTopWidth: 1, borderTopColor: C.line, paddingTop: 8 },
   bItem: { flex: 1, alignItems: 'center', gap: 3, minHeight: 48, justifyContent: 'center' },
-  bT: { fontSize: 11, fontWeight: '800', color: C.faint },
+  bT: { fontSize: 10.5, color: C.faint },
   bDot: { position: 'absolute', top: -1, right: -4, width: 8, height: 8, borderRadius: 4, backgroundColor: C.shu },
 });

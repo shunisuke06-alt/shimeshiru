@@ -2,14 +2,14 @@ import { StyleSheet, View } from 'react-native';
 import { BookingCard, Empty, EventRow, FilterBar, PageHead, Screen, Section, T, usePass } from '../../components/ui';
 import { allEvents, dayDiff, grouped, meta, todayLabel, type Ev } from '../../lib/data';
 import { usePrefs } from '../../lib/prefs';
-import { C, shadow, useLayout } from '../../lib/theme';
+import { C, useLayout } from '../../lib/theme';
 
 function Stat({ n, label, tone }: { n: number; label: string; tone: 'shu' | 'ink' | 'ai' }) {
   const color = tone === 'shu' ? C.shu : tone === 'ai' ? C.ai : C.ink;
   return (
-    <View style={[s.stat, tone === 'shu' && { backgroundColor: C.shu, borderColor: C.shu }]}>
-      <T style={[s.statN, { color: tone === 'shu' ? '#fff' : color }]}>{n}<T style={[s.statU, tone === 'shu' && { color: '#fff' }]}>件</T></T>
-      <T style={[s.statL, tone === 'shu' && { color: 'rgba(255,255,255,.9)' }]}>{label}</T>
+    <View style={s.stat}>
+      <T style={s.statL}>{label}</T>
+      <T style={[s.statN, { color }]}>{n}<T style={s.statU}> 件</T></T>
     </View>
   );
 }
@@ -54,9 +54,9 @@ export default function DeadlinesScreen() {
 
 const s = StyleSheet.create({
   stats: { flexDirection: 'row', gap: 12, marginBottom: 14 },
-  stat: { flex: 1, backgroundColor: C.card, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16, borderWidth: 1, borderColor: C.line, ...(shadow as object) },
-  statN: { fontSize: 30, fontWeight: '900', lineHeight: 34 },
-  statU: { fontSize: 13, fontWeight: '800', color: C.sub },
-  statL: { fontSize: 12.5, fontWeight: '800', color: C.sub, marginTop: 2 },
+  stat: { flex: 1, backgroundColor: C.card, borderRadius: 10, paddingVertical: 12, paddingHorizontal: 14, borderWidth: 1, borderColor: C.line },
+  statN: { fontSize: 26, fontWeight: '700', lineHeight: 32, marginTop: 2 },
+  statU: { fontSize: 13, fontWeight: '400', color: C.sub },
+  statL: { fontSize: 12.5, color: C.sub },
   foot: { fontSize: 12, color: C.faint, marginTop: 28, lineHeight: 19 },
 });
