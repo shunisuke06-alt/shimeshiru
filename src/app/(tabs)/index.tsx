@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { HeroArt } from '../../components/art';
-import { BookingCard, Brand, Countdown, Empty, EventRow, FilterBar, H, RankingCard, Screen, Section, T, usePass } from '../../components/ui';
+import { BookingCard, Brand, Countdown, Empty, EventRow, FilterBar, H, RankingCard, Screen, Section, StarToggle, T, usePass } from '../../components/ui';
 import { allEvents, companies, dayDiff, dayKey, fmt, grouped, jstToday, meta, todayLabel, WEEKDAY, type Ev } from '../../lib/data';
 import { usePrefs } from '../../lib/prefs';
 import { C, industryOf, useLayout } from '../../lib/theme';
@@ -51,7 +51,8 @@ function Featured({ list }: { list: Ev[] }) {
         {list.map((e) => {
           const m = industryOf(e.company.industry);
           return (
-            <Link key={e.company.slug + e.deadline} href={{ pathname: '/company/[slug]', params: { slug: e.company.slug } }} asChild>
+            <View key={e.company.slug + e.deadline}>
+            <Link href={{ pathname: '/company/[slug]', params: { slug: e.company.slug } }} asChild>
               <Pressable>
                 <View style={s.feat}>
                   <View style={[s.featTop, { backgroundColor: m.color }]}>
@@ -71,6 +72,8 @@ function Featured({ list }: { list: Ev[] }) {
                 </View>
               </Pressable>
             </Link>
+            <View style={s.featStar}><StarToggle slug={e.company.slug} name={e.company.name} size={18} /></View>
+            </View>
           );
         })}
       </ScrollView>
@@ -158,6 +161,7 @@ const s = StyleSheet.create({
   barD: { fontSize: 12.5, color: C.ink },
   barW: { fontSize: 11, color: C.faint, marginTop: -3 },
 
+  featStar: { position: 'absolute', top: 12, right: 12 },
   featHead: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12 },
   featH: { fontSize: 17 },
   feat: { width: 236, height: 196, backgroundColor: C.card, borderRadius: 16, borderWidth: 1, borderColor: C.line, overflow: 'hidden' },

@@ -185,37 +185,56 @@ function toneOf(ev: Ev) {
   return { bg: C.card, border: C.line, stripe: '#d9d6d1', dateBg: C.wash, dateFg: C.ink };
 }
 
+// 一覧からその場でフォローできる☆。行の遷移とは別のボタンにする
+export function StarToggle({ slug, name, size = 22 }: { slug: string; name: string; size?: number }) {
+  const { isFollowed, toggleFollow } = usePrefs();
+  const on = isFollowed(slug);
+  return (
+    <Pressable
+      onPress={() => toggleFollow(slug)}
+      hitSlop={6}
+      accessibilityRole="button"
+      accessibilityState={{ selected: on }}
+      accessibilityLabel={on ? `${name}のフォローを外す` : `${name}をフォローする`}
+      style={({ hovered }: any) => [st.star, on && st.starOn, hovered && !on && { backgroundColor: C.shuSoft }]}
+    >
+      <Ionicons name={on ? 'star' : 'star-outline'} size={size} color={on ? '#fff' : C.shu} />
+    </Pressable>
+  );
+}
+
 export function EventRow({ ev, more = 0 }: { ev: Ev; more?: number }) {
-  const { isFollowed } = usePrefs();
   const t = toneOf(ev);
   const j = jst(ev.deadline);
   return (
-    <Link href={{ pathname: '/company/[slug]', params: { slug: ev.company.slug } }} asChild>
-      <Pressable>
-        <View style={[st.row, { backgroundColor: t.bg, borderColor: t.border, borderLeftColor: t.stripe }]}>
-          <View style={[st.date, { backgroundColor: t.dateBg }]}>
-            <T style={[st.dateM, { color: t.dateFg }]}>{j.m}月</T>
-            <T style={[st.dateD, { color: t.dateFg }]}>{j.d}</T>
-            <T style={[st.dateW, { color: t.dateFg }]}>{WEEKDAY[j.wd]}</T>
-          </View>
-          <View style={{ flex: 1, minWidth: 0 }}>
-            <View style={st.rowTop}>
-              <IndustryIcon name={ev.company.industry} size={20} />
-              <T style={st.company} numberOfLines={1}>{ev.company.name}</T>
-              {isFollowed(ev.company.slug) ? <Ionicons name="star" size={13} color={C.shu} /> : null}
-              <View style={{ marginLeft: 'auto' }}><Countdown ev={ev} /></View>
+    <View style={[st.row, { backgroundColor: t.bg, borderColor: t.border, borderLeftColor: t.stripe }]}>
+      <Link href={{ pathname: '/company/[slug]', params: { slug: ev.company.slug } }} asChild>
+        <Pressable style={{ flex: 1, minWidth: 0 }}>
+          <View style={st.rowLink}>
+            <View style={[st.date, { backgroundColor: t.dateBg }]}>
+              <T style={[st.dateM, { color: t.dateFg }]}>{j.m}月</T>
+              <T style={[st.dateD, { color: t.dateFg }]}>{j.d}</T>
+              <T style={[st.dateW, { color: t.dateFg }]}>{WEEKDAY[j.wd]}</T>
             </View>
-            <T style={st.title} numberOfLines={2}>{ev.title}</T>
-            <View style={st.meta}>
-              <T style={st.tag}>{ev.kind}</T>
-              <T style={[st.metaT, { color: industryOf(ev.company.industry).color }]}>{ev.company.industry}</T>
-              <T style={st.metaT}>{timeOf(ev.deadline)}締切</T>
-              {more > 0 ? <T style={st.more}>ほか{more}件の締切</T> : null}
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <View style={st.rowTop}>
+                <IndustryIcon name={ev.company.industry} size={20} />
+                <T style={st.company} numberOfLines={1}>{ev.company.name}</T>
+                <View style={{ marginLeft: 'auto' }}><Countdown ev={ev} /></View>
+              </View>
+              <T style={st.title} numberOfLines={2}>{ev.title}</T>
+              <View style={st.meta}>
+                <T style={st.tag}>{ev.kind}</T>
+                <T style={[st.metaT, { color: industryOf(ev.company.industry).color }]}>{ev.company.industry}</T>
+                <T style={st.metaT}>{timeOf(ev.deadline)}締切</T>
+                {more > 0 ? <T style={st.more}>ほか{more}件の締切</T> : null}
+              </View>
             </View>
           </View>
-        </View>
-      </Pressable>
-    </Link>
+        </Pressable>
+      </Link>
+      <StarToggle slug={ev.company.slug} name={ev.company.name} />
+    </View>
   );
 }
 
@@ -320,7 +339,10 @@ export const st = StyleSheet.create({
   segT: { fontSize: 13, fontWeight: '400', color: C.sub },
   clear: { fontSize: 13, fontWeight: '700', color: C.ai, textDecorationLine: 'underline' },
 
-  row: { flexDirection: 'row', gap: 14, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 12, borderWidth: 1, borderLeftWidth: 4, alignItems: 'center' },
+  row: { flexDirection: 'row', gap: 10, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 12, borderWidth: 1, borderLeftWidth: 4, alignItems: 'center' },
+  rowLink: { flexDirection: 'row', gap: 14, alignItems: 'center' },
+  star: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: C.shuLine, backgroundColor: C.card },
+  starOn: { backgroundColor: C.shu, borderColor: C.shu },
   logo: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   when: { alignItems: 'flex-end', minWidth: 76 },
   whenD: { fontSize: 14, fontWeight: '600', color: C.ink },
