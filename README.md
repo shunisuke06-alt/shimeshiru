@@ -41,7 +41,7 @@ npm run build:web       # Web版を dist/ に書き出す
 
 ## 締切の自動巡回（crawler/）
 
-毎日 日本時間4:17 に GitHub Actions が `src/data/companies.json` の全社を巡回します。
+GitHub の Actions タブで「Run workflow」を押したときだけ、`src/data/companies.json` の全社を巡回します（自動の定期実行は止めています）。
 
 1. 各社の `recruitUrl` から、インターン・募集要項・イベント・コース詳細などのリンクを2階層までたどる（1社最大12ページ）
 2. 日程が書かれていそうなPDF（最大3件）と画像（最大3件）も取得

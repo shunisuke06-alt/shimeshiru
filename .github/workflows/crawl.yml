@@ -1,9 +1,10 @@
 name: 締切の自動巡回
 
 on:
-  schedule:
-    # 毎日 日本時間 4:17（UTC 19:17）
-    - cron: '17 19 * * *'
+  # 自動では動かさない。GitHubの「Run workflow」を押したときだけ巡回する
+  # 毎日動かす場合は次の2行のコメントを外す（日本時間 4:17）
+  # schedule:
+  #   - cron: '17 19 * * *'
   workflow_dispatch:
     inputs:
       only:
