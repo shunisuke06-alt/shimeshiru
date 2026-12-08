@@ -1,0 +1,123 @@
+name: 締切の自動巡回
+
+on:
+  schedule:
+    # 毎日 日本時間 4:17（UTC 19:17）
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: '特定の企業だけ巡回する場合はslugをカンマ区切りで（例: jrcentral,suntory）'
+        required: false
+        default: ''
+      force:
+        description: '前回から変化がなくても読み直す'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        run: |
+          if [ -n "${{ inputs.only }}" ]; then
+            echo 'matrix={"shard":[0]}' >> "$GITHUB_OUTPUT"; echo 'shards=1' >> "$GITHUB_OUTPUT"
+          else
+            node crawler/plan.mjs
+          fi
+
+  crawl:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 前回の巡回状態を復元
+        uses: actions/cache/restore@v4
+        with:
+          path: crawler/state
+          key: crawl-state-s${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: |
+            crawl-state-s${{ matrix.shard }}-
+      - name: 依存関係
+        working-directory: crawler
+        run: |
+          npm ci || npm install
+          npx playwright install --with-deps chromium
+      - name: 巡回
+        working-directory: crawler
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          ARGS="--shard ${{ matrix.shard }} --of ${{ needs.plan.outputs.shards }}"
+          if [ -n "${{ inputs.only }}" ]; then ARGS="--only ${{ inputs.only }}"; fi
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          node crawl.mjs $ARGS
+      - name: 巡回状態を保存
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: crawler/state
+          key: crawl-state-s${{ matrix.shard }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: crawler/out/shard-*.json
+
+  merge:
+    needs: crawl
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          path: crawler/out
+          merge-multiple: true
+      - id: merge
+        run: node crawler/merge.mjs
+      - name: プルリクエストを作成（マージ＝公開の承認）
+        if: steps.merge.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATE=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+          BRANCH="crawl/${DATE}-${{ github.run_id }}"
+          git config user.name "shimeshiru-bot"
+          git config user.email "shimeshiru-bot@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add src/data/companies.json
+          git commit -m "自動巡回: ${DATE} 締切 追加${{ steps.merge.outputs.added }}件・変更${{ steps.merge.outputs.updated }}件"
+          git push origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "【要確認】${DATE} 締切の自動巡回 追加${{ steps.merge.outputs.added }}件・変更${{ steps.merge.outputs.updated }}件" \
+            --body-file crawler/out/report.md
+      - name: 結果を実行ログに表示
+        if: always()
+        run: cat crawler/out/report.md >> "$GITHUB_STEP_SUMMARY" || true

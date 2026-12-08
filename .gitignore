@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# 巡回の作業ファイル（状態はGitHub Actionsのキャッシュに保存）
+crawler/node_modules/
+crawler/out/
+crawler/state/

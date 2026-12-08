@@ -1,0 +1,15 @@
+{
+  "name": "shimeshiru-crawler",
+  "private": true,
+  "type": "module",
+  "description": "公式採用ページを巡回し、28卒の締切候補を抽出する",
+  "scripts": {
+    "plan": "node plan.mjs",
+    "crawl": "node crawl.mjs",
+    "merge": "node merge.mjs",
+    "test": "node test/run-test.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}
